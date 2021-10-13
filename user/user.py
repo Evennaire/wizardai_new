@@ -6,6 +6,7 @@ from PyQt5 import QtCore, QtWebSockets, QtNetwork, QtGui, QtWidgets, Qt
 import faulthandler
 faulthandler.enable()
 
+
 sys.path.append("..") 
 from utils import VoiceRecorder, VoicePlayer
 
