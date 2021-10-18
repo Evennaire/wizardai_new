@@ -3,7 +3,7 @@ import sys
 import threading
 import pyaudio
 from PyQt5 import QtCore, QtWebSockets, QtNetwork, QtGui, QtWidgets
-
+import time
 import faulthandler
 faulthandler.enable()
 
@@ -80,6 +80,7 @@ class MyServer():
         self.clientConnection.binaryMessageReceived.connect(self.receive_binary)
         self.clients.append(self.clientConnection)
         self.ui.label_connect.setText("Connected")
+        self.ui.init_message()
 
     def socketDisconnected(self):
         print("INFO: socket disconnected")
@@ -159,6 +160,22 @@ class MainWindow(QtWidgets.QMainWindow):
         # layout_console.addWidget(label_console)
         layout.addLayout(layout_console)
 
+    def init_message(self):
+        prefix = os.path.join(os.path.dirname(__file__), '../log')
+        if not os.path.exists(prefix):
+            os.mkdir(prefix)
+        filename = "log_" + time.strftime('%m%d%H%M%S', time.localtime(time.time()))+'.txt'
+        self.log_file = open(os.path.join(prefix, filename), "a", encoding="UTF-8")
+
+    def save_message_server(self,message):
+        self.log_file.write('wizard: ')
+        self.log_file.write(message)
+        self.log_file.write('\n')
+
+    def save_message_client(self,message):
+        self.log_file.write('user: ')
+        self.log_file.write(message)
+        self.log_file.write('\n')
 
     def send_message(self):
         message = self.line_edit.text()
@@ -178,6 +195,7 @@ class MainWindow(QtWidgets.QMainWindow):
             self.text_edit.setTextCursor(cursor)
 
             self.line_edit.clear()
+            self.save_message_server(message)
 
 
     def send_voice(self):
@@ -190,6 +208,18 @@ class MainWindow(QtWidgets.QMainWindow):
             del(self.recorder)
             self.recorder = None
             self.button_send_voice.setIcon(QtGui.QIcon("../image/voice1.png"))
+
+            message = "（语音消息）"
+            self.text_edit.append(f"{message}")
+            cursor = self.text_edit.textCursor()
+            textBlockFormat = cursor.blockFormat()
+            textBlockFormat.setAlignment(QtCore.Qt.AlignRight)
+            textBlockFormat.setRightMargin(0)
+            textBlockFormat.setTopMargin(3)
+            textBlockFormat.setBottomMargin(3)
+            cursor.mergeBlockFormat(textBlockFormat)
+            self.text_edit.setTextCursor(cursor)
+            self.save_message_server(message)
         else:
             self.recorder = VoiceRecorder()
             self.recorder.start_record()
@@ -207,14 +237,27 @@ class MainWindow(QtWidgets.QMainWindow):
         textBlockFormat.setBottomMargin(3)
         cursor.mergeBlockFormat(textBlockFormat)
         self.text_edit.setTextCursor(cursor)
-
+        self.save_message_client(message)
 
     def receive_binary(self, binary):
         if QtWidgets.QMessageBox.question(self, u'新语音消息', u"您有一条来自智能助手的语音消息。是否播放？", QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No, QtWidgets.QMessageBox.Yes) == QtWidgets.QMessageBox.Yes:
             player = VoicePlayer(binary)
             player.start()
+            
+            message = "（语音消息）"
+            self.text_edit.append(f"{message}")
+            cursor = self.text_edit.textCursor()
+            textBlockFormat = cursor.blockFormat()
+            textBlockFormat.setAlignment(QtCore.Qt.AlignLeft)
+            textBlockFormat.setRightMargin(0)
+            textBlockFormat.setTopMargin(3)
+            textBlockFormat.setBottomMargin(3)
+            cursor.mergeBlockFormat(textBlockFormat)
+            self.text_edit.setTextCursor(cursor)
+            self.save_message_client(message)
 
     def closeEvent(self, event):
+        self.log_file.close()
         self.server.close()
 
 

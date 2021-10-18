@@ -156,6 +156,17 @@ class MainWindow_Client(QtWidgets.QMainWindow):
             del(self.recorder)
             self.recorder = None
             self.button_send_voice.setIcon(QtGui.QIcon("../image/voice1.png"))
+
+            message = "（语音消息）"
+            self.text_edit.append(f"{message}")
+            cursor = self.text_edit.textCursor()
+            textBlockFormat = cursor.blockFormat()
+            textBlockFormat.setAlignment(QtCore.Qt.AlignRight)
+            textBlockFormat.setRightMargin(0)
+            textBlockFormat.setTopMargin(3)
+            textBlockFormat.setBottomMargin(3)
+            cursor.mergeBlockFormat(textBlockFormat)
+            self.text_edit.setTextCursor(cursor)
         else:
             self.recorder = VoiceRecorder()
             self.recorder.start_record()
@@ -178,6 +189,17 @@ class MainWindow_Client(QtWidgets.QMainWindow):
         if QtWidgets.QMessageBox.question(self, u'新语音消息', u"您有一条来自智能助手的语音消息。是否播放？", QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No, QtWidgets.QMessageBox.Yes) == QtWidgets.QMessageBox.Yes:
             player = VoicePlayer(binary)
             player.start()
+
+            message = "（语音消息）"
+            self.text_edit.append(f"{message}")
+            cursor = self.text_edit.textCursor()
+            textBlockFormat = cursor.blockFormat()
+            textBlockFormat.setAlignment(QtCore.Qt.AlignLeft)
+            textBlockFormat.setRightMargin(0)
+            textBlockFormat.setTopMargin(3)
+            textBlockFormat.setBottomMargin(3)
+            cursor.mergeBlockFormat(textBlockFormat)
+            self.text_edit.setTextCursor(cursor)
 
     def connect_status(self):
         if self.client.client.state() == 3:
