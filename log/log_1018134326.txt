@@ -1,2 +1,0 @@
-wizard: www
-user: www
