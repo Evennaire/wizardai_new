@@ -240,21 +240,23 @@ class MainWindow(QtWidgets.QMainWindow):
         self.save_message_client(message)
 
     def receive_binary(self, binary):
+        message = "（语音消息）"
+        self.text_edit.append(f"{message}")
+        cursor = self.text_edit.textCursor()
+        textBlockFormat = cursor.blockFormat()
+        textBlockFormat.setAlignment(QtCore.Qt.AlignLeft)
+        textBlockFormat.setLeftMargin(0)
+        textBlockFormat.setTopMargin(3)
+        textBlockFormat.setBottomMargin(3)
+        cursor.mergeBlockFormat(textBlockFormat)
+        self.text_edit.setTextCursor(cursor)
+        self.save_message_client(message)
+        
         if QtWidgets.QMessageBox.question(self, u'新语音消息', u"您有一条来自智能助手的语音消息。是否播放？", QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No, QtWidgets.QMessageBox.Yes) == QtWidgets.QMessageBox.Yes:
             player = VoicePlayer(binary)
             player.start()
+
             
-            message = "（语音消息）"
-            self.text_edit.append(f"{message}")
-            cursor = self.text_edit.textCursor()
-            textBlockFormat = cursor.blockFormat()
-            textBlockFormat.setAlignment(QtCore.Qt.AlignLeft)
-            textBlockFormat.setRightMargin(0)
-            textBlockFormat.setTopMargin(3)
-            textBlockFormat.setBottomMargin(3)
-            cursor.mergeBlockFormat(textBlockFormat)
-            self.text_edit.setTextCursor(cursor)
-            self.save_message_client(message)
 
     def closeEvent(self, event):
         self.log_file.close()
