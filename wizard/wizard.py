@@ -107,7 +107,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.show()
         self.build()
         self.server.setup()
-        self.recorder = None
+        self.recorder = None                
 
     def build(self):
         # central widget: widget
@@ -224,7 +224,6 @@ class MainWindow(QtWidgets.QMainWindow):
             self.recorder = VoiceRecorder()
             self.recorder.start_record()
             self.button_send_voice.setIcon(QtGui.QIcon("../image/voice2.png"))
-
 
     def receive_message(self, message):
         self.text_edit.append(f"{message}")

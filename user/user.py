@@ -40,17 +40,32 @@ class MyClient():
             return True
         return False
 
+    def send_yes(self, message):
+        if self.client.state() == 3: #QtWebSockets.ConnectedState:
+            self.client.sendTextMessage(message)
+            return True
+        return False
+    
+    def send_no(self, message):
+        if self.client.state() == 3: #QtWebSockets.ConnectedState:
+            self.client.sendTextMessage(message)
+            return True
+        return False
+
     def receive_message(self, message):
         self.ui.showNormal()
         self.ui.setFocus()
-        self.ui.receive_message(message)
+        width = self.ui.receive_message(message)
+        #print(width)
+        self.ui.move(width, 0)
     
     def receive_binary(self, message):
         self.ui.showNormal()
         self.ui.setFocus(True)
         self.ui.raise_()
         self.ui.activateWindow()
-        self.ui.receive_binary(message)
+        width = self.ui.receive_binary(message)
+        self.ui.move(width, 0)
 
 
     def error(self, error_code):
@@ -119,6 +134,15 @@ class MainWindow_Client(QtWidgets.QMainWindow):
         layout.addLayout(layout_line)
         self.line_edit.returnPressed.connect(button_send.click)
 
+        layout_send = QtWidgets.QHBoxLayout()
+        button_yes = QtWidgets.QPushButton("是")
+        button_yes.clicked.connect(self.send_yes)
+        button_no = QtWidgets.QPushButton("否")
+        button_no.clicked.connect(self.send_no)
+        layout_send.addWidget(button_yes)
+        layout_send.addWidget(button_no)
+        layout.addLayout(layout_send)
+
         layout_console = QtWidgets.QVBoxLayout()
         label_console = QtWidgets.QLabel("Console")
         # layout_console.addWidget(label_console)
@@ -172,6 +196,42 @@ class MainWindow_Client(QtWidgets.QMainWindow):
             self.recorder.start_record()
             self.button_send_voice.setIcon(QtGui.QIcon("../image/voice2.png"))
 
+    def send_yes(self):
+        message = "是"
+        if message == "":
+            return
+        print("yes")
+        if self.client.send_yes(message):
+            self.text_edit.append(f"{message}")
+            cursor = self.text_edit.textCursor()
+            textBlockFormat = cursor.blockFormat()
+            textBlockFormat.setAlignment(QtCore.Qt.AlignRight)
+            textBlockFormat.setLeftMargin(int(self.width()*0.3))
+            textBlockFormat.setRightMargin(0)
+            textBlockFormat.setTopMargin(3)
+            textBlockFormat.setBottomMargin(3)
+            # textBlockFormat.setBackground(QtCore.Qt.cyan)
+            cursor.mergeBlockFormat(textBlockFormat)
+            self.text_edit.setTextCursor(cursor)
+    
+    def send_no(self):
+        message = "否"
+        if message == "":
+            return
+        print("no")
+        if self.client.send_no(message):
+            self.text_edit.append(f"{message}")
+            cursor = self.text_edit.textCursor()
+            textBlockFormat = cursor.blockFormat()
+            textBlockFormat.setAlignment(QtCore.Qt.AlignRight)
+            textBlockFormat.setLeftMargin(int(self.width()*0.3))
+            textBlockFormat.setRightMargin(0)
+            textBlockFormat.setTopMargin(3)
+            textBlockFormat.setBottomMargin(3)
+            # textBlockFormat.setBackground(QtCore.Qt.cyan)
+            cursor.mergeBlockFormat(textBlockFormat)
+            self.text_edit.setTextCursor(cursor)
+
 
     def receive_message(self, message):
         self.text_edit.append(f"{message}")
@@ -184,6 +244,10 @@ class MainWindow_Client(QtWidgets.QMainWindow):
         textBlockFormat.setBottomMargin(3)
         cursor.mergeBlockFormat(textBlockFormat)
         self.text_edit.setTextCursor(cursor)
+
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        size = self.geometry()
+        return int(desktop_size.width() - size.width())
 
     def receive_binary(self, binary):
         if QtWidgets.QMessageBox.question(self, u'新语音消息', u"您有一条来自智能助手的语音消息。是否播放？", QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No, QtWidgets.QMessageBox.Yes) == QtWidgets.QMessageBox.Yes:
@@ -200,6 +264,10 @@ class MainWindow_Client(QtWidgets.QMainWindow):
             textBlockFormat.setBottomMargin(3)
             cursor.mergeBlockFormat(textBlockFormat)
             self.text_edit.setTextCursor(cursor)
+
+            desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+            size = self.geometry()
+            return int(desktop_size.width() - size.width())
 
     def connect_status(self):
         if self.client.client.state() == 3:
