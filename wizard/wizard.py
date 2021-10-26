@@ -157,7 +157,10 @@ class MainWindow(QtWidgets.QMainWindow):
 
         layout_console = QtWidgets.QVBoxLayout()
         label_console = QtWidgets.QLabel("Console")
-        # layout_console.addWidget(label_console)
+        button_task4 = QtWidgets.QPushButton("任务4")
+        button_task4.clicked.connect(lambda: self.send_message("task4"))
+        layout_console.addWidget(button_task4)
+        layout_console.addWidget(label_console)
         layout.addLayout(layout_console)
 
     def init_message(self):
@@ -177,10 +180,11 @@ class MainWindow(QtWidgets.QMainWindow):
         self.log_file.write(message)
         self.log_file.write('\n')
 
-    def send_message(self):
-        message = self.line_edit.text()
+    def send_message(self, message=""):
         if message == "":
-            return
+            message = self.line_edit.text()
+        # if message == "":
+        #     return
         if self.server.send_message(message):
             self.text_edit.append(f"{message}")
             cursor = self.text_edit.textCursor()

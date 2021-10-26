@@ -10,6 +10,35 @@ faulthandler.enable()
 sys.path.append("..") 
 from utils import VoiceRecorder, VoicePlayer
 
+class Dialog(QtWidgets.QDialog):
+    def __init__(self,parent=None):
+        super(Dialog, self).__init__(parent)
+        self.build()
+    
+    def build(self):
+        self.setWindowTitle("Dialog")
+        #设置窗口的属性为ApplicationModal模态，用户只有关闭弹窗后，才能关闭主界面
+        #self.setWindowModality(Qt.ApplicationModal)
+
+        vbox=QtWidgets.QVBoxLayout()#纵向布局
+        hbox=QtWidgets.QHBoxLayout()#横向布局
+        panel=QtWidgets.QLabel()
+        panel.setText("确定保存信息？")
+        self.okBtn=QtWidgets.QPushButton("确定")
+        self.cancelBtn=QtWidgets.QPushButton("取消")
+        #绑定事件
+        # self.okBtn.clicked.connect(self.ok)
+        # self.cancelBtn.clicked.connect(self.cancel)
+
+        hbox.addWidget(self.okBtn)
+        hbox.addWidget(self.cancelBtn)
+
+        vbox.addWidget(panel)
+        vbox.addLayout(hbox)
+        self.setLayout(vbox)
+        
+
+
 
 class MyClient():
     def __init__(self, name, ui):
@@ -57,7 +86,8 @@ class MyClient():
         self.ui.setFocus()
         width = self.ui.receive_message(message)
         #print(width)
-        self.ui.move(width, 0)
+        if width != None:
+            self.ui.move(width, 0)
     
     def receive_binary(self, message):
         self.ui.showNormal()
@@ -234,20 +264,25 @@ class MainWindow_Client(QtWidgets.QMainWindow):
 
 
     def receive_message(self, message):
-        self.text_edit.append(f"{message}")
-        cursor = self.text_edit.textCursor()
-        textBlockFormat = cursor.blockFormat()
-        textBlockFormat.setAlignment(QtCore.Qt.AlignLeft)
-        textBlockFormat.setRightMargin(int(self.width()*0.3))
-        textBlockFormat.setLeftMargin(0)
-        textBlockFormat.setTopMargin(3)
-        textBlockFormat.setBottomMargin(3)
-        cursor.mergeBlockFormat(textBlockFormat)
-        self.text_edit.setTextCursor(cursor)
+        if message == "task4":
+            dialog = Dialog()
+            dialog.exec_()
+            return None
+        else:
+            self.text_edit.append(f"{message}")
+            cursor = self.text_edit.textCursor()
+            textBlockFormat = cursor.blockFormat()
+            textBlockFormat.setAlignment(QtCore.Qt.AlignLeft)
+            textBlockFormat.setRightMargin(int(self.width()*0.3))
+            textBlockFormat.setLeftMargin(0)
+            textBlockFormat.setTopMargin(3)
+            textBlockFormat.setBottomMargin(3)
+            cursor.mergeBlockFormat(textBlockFormat)
+            self.text_edit.setTextCursor(cursor)
 
-        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
-        size = self.geometry()
-        return int(desktop_size.width() - size.width())
+            desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+            size = self.geometry()
+            return int(desktop_size.width() - size.width())
 
     def receive_binary(self, binary):
         message = "（语音消息）"
