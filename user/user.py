@@ -19,16 +19,28 @@ class Dialog(QtWidgets.QDialog):
         self.setWindowTitle("Dialog")
         #设置窗口的属性为ApplicationModal模态，用户只有关闭弹窗后，才能关闭主界面
         #self.setWindowModality(Qt.ApplicationModal)
+        
+        widget = QtWidgets.QWidget()
+        self.setCentralWidget(widget)
+        layout = QtWidgets.QVBoxLayout()
+        widget.setLayout(layout)
 
-        vbox=QtWidgets.QVBoxLayout()#纵向布局
-        hbox=QtWidgets.QHBoxLayout()#横向布局
+        # layout_question = QtWidgets.QHBoxLayout()
+        # self.question = QtWidgets.QLabel("Question")
+        # layout_question.addWidget(self.question)
+        # layout.addLayout(layout_question)
+
+        # vbox=QtWidgets.QVBoxLayout()#纵向布局
+        # hbox=QtWidgets.QHBoxLayout()#横向布局
+
         panel=QtWidgets.QLabel()
         panel.setText("确定保存信息？")
+        
         self.okBtn=QtWidgets.QPushButton("确定")
         self.cancelBtn=QtWidgets.QPushButton("取消")
         #绑定事件
-        # self.okBtn.clicked.connect(self.ok)
-        # self.cancelBtn.clicked.connect(self.cancel)
+        self.okBtn.clicked.connect(self.ok)
+        self.cancelBtn.clicked.connect(self.cancel)
 
         hbox.addWidget(self.okBtn)
         hbox.addWidget(self.cancelBtn)
@@ -36,6 +48,16 @@ class Dialog(QtWidgets.QDialog):
         vbox.addWidget(panel)
         vbox.addLayout(hbox)
         self.setLayout(vbox)
+    
+    def ok(self):
+
+        self.close()
+        return
+
+    def cancel(self):
+        self.close()
+
+
         
 
 
@@ -66,18 +88,6 @@ class MyClient():
     def send_binary(self, binary):
         if self.client.state() == 3:
             self.client.sendBinaryMessage(QtCore.QByteArray(binary))
-            return True
-        return False
-
-    def send_yes(self, message):
-        if self.client.state() == 3: #QtWebSockets.ConnectedState:
-            self.client.sendTextMessage(message)
-            return True
-        return False
-    
-    def send_no(self, message):
-        if self.client.state() == 3: #QtWebSockets.ConnectedState:
-            self.client.sendTextMessage(message)
             return True
         return False
 
@@ -166,9 +176,9 @@ class MainWindow_Client(QtWidgets.QMainWindow):
 
         layout_send = QtWidgets.QHBoxLayout()
         button_yes = QtWidgets.QPushButton("是")
-        button_yes.clicked.connect(self.send_yes)
+        button_yes.clicked.connect(lambda: self.send_message("是"))
         button_no = QtWidgets.QPushButton("否")
-        button_no.clicked.connect(self.send_no)
+        button_no.clicked.connect(lambda: self.send_message("否"))
         layout_send.addWidget(button_yes)
         layout_send.addWidget(button_no)
         layout.addLayout(layout_send)
@@ -184,10 +194,9 @@ class MainWindow_Client(QtWidgets.QMainWindow):
         else:
             self.client.connect(self.line_edit_ip.text())
 
-    def send_message(self):
-        message = self.line_edit.text()
+    def send_message(self, message=""):
         if message == "":
-            return
+            message = self.line_edit.text()
         if self.client.send_message(message):
             self.text_edit.append(f"{message}")
             cursor = self.text_edit.textCursor()
@@ -225,42 +234,6 @@ class MainWindow_Client(QtWidgets.QMainWindow):
             self.recorder = VoiceRecorder()
             self.recorder.start_record()
             self.button_send_voice.setIcon(QtGui.QIcon("../image/voice2.png"))
-
-    def send_yes(self):
-        message = "是"
-        if message == "":
-            return
-        print("yes")
-        if self.client.send_yes(message):
-            self.text_edit.append(f"{message}")
-            cursor = self.text_edit.textCursor()
-            textBlockFormat = cursor.blockFormat()
-            textBlockFormat.setAlignment(QtCore.Qt.AlignRight)
-            textBlockFormat.setLeftMargin(int(self.width()*0.3))
-            textBlockFormat.setRightMargin(0)
-            textBlockFormat.setTopMargin(3)
-            textBlockFormat.setBottomMargin(3)
-            # textBlockFormat.setBackground(QtCore.Qt.cyan)
-            cursor.mergeBlockFormat(textBlockFormat)
-            self.text_edit.setTextCursor(cursor)
-    
-    def send_no(self):
-        message = "否"
-        if message == "":
-            return
-        print("no")
-        if self.client.send_no(message):
-            self.text_edit.append(f"{message}")
-            cursor = self.text_edit.textCursor()
-            textBlockFormat = cursor.blockFormat()
-            textBlockFormat.setAlignment(QtCore.Qt.AlignRight)
-            textBlockFormat.setLeftMargin(int(self.width()*0.3))
-            textBlockFormat.setRightMargin(0)
-            textBlockFormat.setTopMargin(3)
-            textBlockFormat.setBottomMargin(3)
-            # textBlockFormat.setBackground(QtCore.Qt.cyan)
-            cursor.mergeBlockFormat(textBlockFormat)
-            self.text_edit.setTextCursor(cursor)
 
 
     def receive_message(self, message):
