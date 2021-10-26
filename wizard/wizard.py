@@ -145,7 +145,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.line_edit = QtWidgets.QLineEdit()
         self.line_edit.setClearButtonEnabled(True)
         button_send = QtWidgets.QPushButton("Send")
-        button_send.clicked.connect(self.send_message)
+        button_send.clicked.connect(lambda: self.send_message("button"))
         self.button_send_voice = QtWidgets.QPushButton("")
         self.button_send_voice.setIcon(QtGui.QIcon("../image/voice1.png"))
         self.button_send_voice.clicked.connect(self.send_voice)
@@ -157,10 +157,18 @@ class MainWindow(QtWidgets.QMainWindow):
 
         layout_console = QtWidgets.QVBoxLayout()
         label_console = QtWidgets.QLabel("Console")
+
+        layout_task4 = QtWidgets.QHBoxLayout()
         button_task4 = QtWidgets.QPushButton("任务4")
         button_task4.clicked.connect(lambda: self.send_message("task4"))
-        layout_console.addWidget(button_task4)
+        button_task4_run = QtWidgets.QPushButton("任务4_run")
+        button_task4_run.clicked.connect(lambda: self.send_message("task4_run"))
+        layout_task4.addWidget(button_task4)
+        layout_task4.addWidget(button_task4_run)
+
         layout_console.addWidget(label_console)
+        layout_console.addLayout(layout_task4)
+
         layout.addLayout(layout_console)
 
     def init_message(self):
@@ -180,25 +188,27 @@ class MainWindow(QtWidgets.QMainWindow):
         self.log_file.write(message)
         self.log_file.write('\n')
 
-    def send_message(self, message=""):
-        if message == "":
+    def send_message(self, message):
+        if message == "button":
             message = self.line_edit.text()
-        # if message == "":
-        #     return
+        if message == "" or message == False:
+            return
         if self.server.send_message(message):
-            self.text_edit.append(f"{message}")
-            cursor = self.text_edit.textCursor()
-            textBlockFormat = cursor.blockFormat()
-            textBlockFormat.setAlignment(QtCore.Qt.AlignRight)
-            textBlockFormat.setLeftMargin(int(self.width()*0.3))
-            textBlockFormat.setRightMargin(0)
-            textBlockFormat.setTopMargin(3)
-            textBlockFormat.setBottomMargin(3)
-            # textBlockFormat.setBackground(QtCore.Qt.cyan)
-            cursor.mergeBlockFormat(textBlockFormat)
-            self.text_edit.setTextCursor(cursor)
+            if not message.startswith("task"):
+                self.text_edit.append(f"{message}")
+                cursor = self.text_edit.textCursor()
+                textBlockFormat = cursor.blockFormat()
+                textBlockFormat.setAlignment(QtCore.Qt.AlignRight)
+                textBlockFormat.setLeftMargin(int(self.width()*0.3))
+                textBlockFormat.setRightMargin(0)
+                textBlockFormat.setTopMargin(3)
+                textBlockFormat.setBottomMargin(3)
+                # textBlockFormat.setBackground(QtCore.Qt.cyan)
+                cursor.mergeBlockFormat(textBlockFormat)
+                self.text_edit.setTextCursor(cursor)
 
-            self.line_edit.clear()
+                self.line_edit.clear()
+
             self.save_message_server(message)
 
 

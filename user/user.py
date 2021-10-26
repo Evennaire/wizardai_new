@@ -6,9 +6,12 @@ from PyQt5 import QtCore, QtWebSockets, QtNetwork, QtGui, QtWidgets, Qt
 import faulthandler
 faulthandler.enable()
 
-
+from scripts import task4_run
 sys.path.append("..") 
 from utils import VoiceRecorder, VoicePlayer
+
+
+
 
 class Dialog(QtWidgets.QDialog):
     def __init__(self,parent=None):
@@ -82,11 +85,10 @@ class MyClient():
         return False
 
     def receive_message(self, message):
-        self.ui.showNormal()
-        self.ui.setFocus()
         width = self.ui.receive_message(message)
-        #print(width)
         if width != None:
+            self.ui.showNormal()
+            self.ui.setFocus()
             self.ui.move(width, 0)
     
     def receive_binary(self, message):
@@ -268,6 +270,12 @@ class MainWindow_Client(QtWidgets.QMainWindow):
             dialog = Dialog()
             dialog.exec_()
             return None
+        elif message == "task4_run":
+            task4_run()
+            return None
+        elif message == "task1_run":
+            task1_run()
+            return None
         else:
             self.text_edit.append(f"{message}")
             cursor = self.text_edit.textCursor()
@@ -280,9 +288,9 @@ class MainWindow_Client(QtWidgets.QMainWindow):
             cursor.mergeBlockFormat(textBlockFormat)
             self.text_edit.setTextCursor(cursor)
 
-            desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
-            size = self.geometry()
-            return int(desktop_size.width() - size.width())
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        size = self.geometry()
+        return int(desktop_size.width() - size.width())
 
     def receive_binary(self, binary):
         message = "（语音消息）"
