@@ -173,7 +173,7 @@ class MainWindow_Client(QtWidgets.QMainWindow):
             self.line_edit.clear()
 
     def send_voice(self):
-        if self.recorder:
+        if self.recorder: # voice recording end
             self.recorder.stop_record()
             bdata = self.recorder.get_frame()
             self.client.send_binary(bdata)
@@ -191,7 +191,7 @@ class MainWindow_Client(QtWidgets.QMainWindow):
             textBlockFormat.setBottomMargin(3)
             cursor.mergeBlockFormat(textBlockFormat)
             self.text_edit.setTextCursor(cursor)
-        else:
+        else: # voice recording start 
             self.recorder = VoiceRecorder()
             self.recorder.start_record()
             self.button_send_voice.setIcon(QtGui.QIcon("../image/voice2.png"))
@@ -250,20 +250,22 @@ class MainWindow_Client(QtWidgets.QMainWindow):
         return int(desktop_size.width() - size.width())
 
     def receive_binary(self, binary):
+        message = "（语音消息）"
+        self.text_edit.append(f"{message}")
+        cursor = self.text_edit.textCursor()
+        textBlockFormat = cursor.blockFormat()
+        textBlockFormat.setAlignment(QtCore.Qt.AlignLeft)
+        textBlockFormat.setLeftMargin(0)
+        textBlockFormat.setTopMargin(3)
+        textBlockFormat.setBottomMargin(3)
+        cursor.mergeBlockFormat(textBlockFormat)
+        self.text_edit.setTextCursor(cursor)
+        
         if QtWidgets.QMessageBox.question(self, u'新语音消息', u"您有一条来自智能助手的语音消息。是否播放？", QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No, QtWidgets.QMessageBox.Yes) == QtWidgets.QMessageBox.Yes:
             player = VoicePlayer(binary)
             player.start()
 
-            message = "（语音消息）"
-            self.text_edit.append(f"{message}")
-            cursor = self.text_edit.textCursor()
-            textBlockFormat = cursor.blockFormat()
-            textBlockFormat.setAlignment(QtCore.Qt.AlignLeft)
-            textBlockFormat.setRightMargin(0)
-            textBlockFormat.setTopMargin(3)
-            textBlockFormat.setBottomMargin(3)
-            cursor.mergeBlockFormat(textBlockFormat)
-            self.text_edit.setTextCursor(cursor)
+        
 
             desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
             size = self.geometry()
