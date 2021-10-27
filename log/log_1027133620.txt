@@ -1,6 +1,0 @@
-wizard: 我
-wizard: task4
-wizard: task5
-wizard: task8
-wizard: task4
-wizard: task5

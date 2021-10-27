@@ -1,5 +1,0 @@
-wizard: task4
-wizard: task5
-user: 是
-wizard: task8
-user: 字体为宋体，字号为三号，行距为0.5
