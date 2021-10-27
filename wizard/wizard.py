@@ -214,8 +214,11 @@ class MainWindow(QtWidgets.QMainWindow):
         prefix = os.path.join(os.path.dirname(__file__), '../log')
         if not os.path.exists(prefix):
             os.mkdir(prefix)
-        filename = "log_" + time.strftime('%m%d%H%M%S', time.localtime(time.time()))+'.txt'
+        log_name = "log_" + time.strftime('%m%d%H%M%S', time.localtime(time.time()))
+        filename = log_name+'.txt'
         self.log_file = open(os.path.join(prefix, filename), "a", encoding="UTF-8")
+        self.voice_dir_path= os.path.join(prefix, log_name)
+        os.mkdir(self.voice_dir_path)
 
     def save_message_server(self,message):
         self.log_file.write('wizard: ')
@@ -226,6 +229,22 @@ class MainWindow(QtWidgets.QMainWindow):
         self.log_file.write('user: ')
         self.log_file.write(message)
         self.log_file.write('\n')
+
+    def save_voice_server(self,binary):
+        voice_name= "voice_"+time.strftime('%m%d%H%M%S', time.localtime(time.time()))
+        self.log_file.write('wizard: ')
+        self.log_file.write(voice_name)
+        self.log_file.write('\n')
+        player = VoicePlayer(binary)
+        player.save(self.voice_dir_path+"/"+voice_name+"_wizard.wav")
+
+    def save_voice_client(self,binary):
+        voice_name= "voice_"+time.strftime('%m%d%H%M%S', time.localtime(time.time()))
+        self.log_file.write('user: ')
+        self.log_file.write(voice_name)
+        self.log_file.write('\n')
+        player = VoicePlayer(binary)
+        player.save(self.voice_dir_path + "/" + voice_name + "_user.wav")
 
     def send_message(self, message):
         if message == "button":
@@ -274,7 +293,7 @@ class MainWindow(QtWidgets.QMainWindow):
             textBlockFormat.setBottomMargin(3)
             cursor.mergeBlockFormat(textBlockFormat)
             self.text_edit.setTextCursor(cursor)
-            self.save_message_server(message)
+            self.save_voice_server(bdata)
         else:
             self.recorder = VoiceRecorder()
             self.recorder.start_record()
@@ -304,8 +323,8 @@ class MainWindow(QtWidgets.QMainWindow):
         textBlockFormat.setBottomMargin(3)
         cursor.mergeBlockFormat(textBlockFormat)
         self.text_edit.setTextCursor(cursor)
-        self.save_message_client(message)
-        
+        self.save_voice_client(binary)
+
         if QtWidgets.QMessageBox.question(self, u'新语音消息', u"您有一条来自智能助手的语音消息。是否播放？", QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No, QtWidgets.QMessageBox.Yes) == QtWidgets.QMessageBox.Yes:
             player = VoicePlayer(binary)
             player.start()
