@@ -166,8 +166,26 @@ class MainWindow(QtWidgets.QMainWindow):
         layout_task4.addWidget(button_task4)
         layout_task4.addWidget(button_task4_run)
 
+        layout_task5 = QtWidgets.QHBoxLayout()
+        button_task5 = QtWidgets.QPushButton("任务5")
+        button_task5.clicked.connect(lambda: self.send_message("task5"))
+        # button_task5_run = QtWidgets.QPushButton("任务4_run")
+        # button_task5_run.clicked.connect(lambda: self.send_message("task4_run"))
+        layout_task5.addWidget(button_task5)
+        # layout_task5.addWidget(button_task5_run)
+
+        layout_task8 = QtWidgets.QHBoxLayout()
+        button_task8 = QtWidgets.QPushButton("任务8")
+        button_task8.clicked.connect(lambda: self.send_message("task8"))
+        # button_task5_run = QtWidgets.QPushButton("任务4_run")
+        # button_task5_run.clicked.connect(lambda: self.send_message("task4_run"))
+        layout_task8.addWidget(button_task8)
+        # layout_task5.addWidget(button_task5_run)
+
         layout_console.addWidget(label_console)
         layout_console.addLayout(layout_task4)
+        layout_console.addLayout(layout_task5)
+        layout_console.addLayout(layout_task8)
 
         layout.addLayout(layout_console)
 
