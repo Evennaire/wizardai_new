@@ -7,8 +7,11 @@ import time
 import faulthandler
 faulthandler.enable()
 
+from scripts import task1_run, task2_run
+
 sys.path.append("..")
 from utils import VoiceRecorder, VoicePlayer
+
 
 
 class MyServer():
@@ -57,7 +60,7 @@ class MyServer():
     def send_binary(self, binary):
         if len(self.clients) > 0:
             for client in self.clients:  
-                client.sendBinaryMessage(QtCore.QByteArray(binary))
+                client.sendBinaryMessage(binary)
             return True
         return False
 
@@ -158,6 +161,22 @@ class MainWindow(QtWidgets.QMainWindow):
         layout_console = QtWidgets.QVBoxLayout()
         label_console = QtWidgets.QLabel("Console")
 
+        layout_task1 = QtWidgets.QHBoxLayout()
+        # button_task1 = QtWidgets.QPushButton("任务1")
+        # button_task1.clicked.connect(lambda: self.send_message("task1"))
+        button_task1_run = QtWidgets.QPushButton("任务1_run")
+        button_task1_run.clicked.connect(lambda: task1_run(self.server))
+        # layout_task1.addWidget(button_task1)
+        layout_task1.addWidget(button_task1_run)
+
+        layout_task2 = QtWidgets.QHBoxLayout()
+        # button_task2 = QtWidgets.QPushButton("任务2")
+        # button_task2.clicked.connect(lambda: self.send_message("task2"))
+        button_task2_run = QtWidgets.QPushButton("任务2_run")
+        button_task2_run.clicked.connect(lambda: task2_run(self.server))
+        # layout_task2.addWidget(button_task2)
+        layout_task2.addWidget(button_task2_run)
+
         layout_task4 = QtWidgets.QHBoxLayout()
         button_task4 = QtWidgets.QPushButton("任务4")
         button_task4.clicked.connect(lambda: self.send_message("task4"))
@@ -183,6 +202,8 @@ class MainWindow(QtWidgets.QMainWindow):
         # layout_task5.addWidget(button_task5_run)
 
         layout_console.addWidget(label_console)
+        layout_console.addLayout(layout_task1)
+        layout_console.addLayout(layout_task2)
         layout_console.addLayout(layout_task4)
         layout_console.addLayout(layout_task5)
         layout_console.addLayout(layout_task8)
@@ -235,7 +256,9 @@ class MainWindow(QtWidgets.QMainWindow):
             return
         if self.recorder:
             self.recorder.stop_record()
-            bdata = self.recorder.get_frame()
+            bdata = QtCore.QByteArray(self.recorder.get_frame())
+            head = QtCore.QByteArray(1,'v')
+            bdata = head + bdata
             self.server.send_binary(bdata)
             del(self.recorder)
             self.recorder = None

@@ -6,7 +6,7 @@ from PyQt5 import QtCore, QtWebSockets, QtNetwork, QtGui, QtWidgets, Qt
 import faulthandler
 faulthandler.enable()
 
-from scripts import task4_run, task1_run
+from scripts import task4_run, task_file, run_dir
 sys.path.append("..") 
 from utils import VoiceRecorder, VoicePlayer
 
@@ -430,26 +430,31 @@ class MainWindow_Client(QtWidgets.QMainWindow):
         return int(desktop_size.width() - size.width())
 
     def receive_binary(self, binary):
-        message = "（语音消息）"
-        self.text_edit.append(f"{message}")
-        cursor = self.text_edit.textCursor()
-        textBlockFormat = cursor.blockFormat()
-        textBlockFormat.setAlignment(QtCore.Qt.AlignLeft)
-        textBlockFormat.setLeftMargin(0)
-        textBlockFormat.setTopMargin(3)
-        textBlockFormat.setBottomMargin(3)
-        cursor.mergeBlockFormat(textBlockFormat)
-        self.text_edit.setTextCursor(cursor)
-        
-        if QtWidgets.QMessageBox.question(self, u'新语音消息', u"您有一条来自智能助手的语音消息。是否播放？", QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No, QtWidgets.QMessageBox.Yes) == QtWidgets.QMessageBox.Yes:
-            player = VoicePlayer(binary)
-            player.start()
+        if binary.startsWith(QtCore.QByteArray(1, 'v')):
+            binary = binary[1:]
+            message = "（语音消息）"
+            self.text_edit.append(f"{message}")
+            cursor = self.text_edit.textCursor()
+            textBlockFormat = cursor.blockFormat()
+            textBlockFormat.setAlignment(QtCore.Qt.AlignLeft)
+            textBlockFormat.setLeftMargin(0)
+            textBlockFormat.setTopMargin(3)
+            textBlockFormat.setBottomMargin(3)
+            cursor.mergeBlockFormat(textBlockFormat)
+            self.text_edit.setTextCursor(cursor)
+            
+            if QtWidgets.QMessageBox.question(self, u'新语音消息', u"您有一条来自智能助手的语音消息。是否播放？", QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No, QtWidgets.QMessageBox.Yes) == QtWidgets.QMessageBox.Yes:
+                player = VoicePlayer(binary)
+                player.start()
+        else:
+            task_file(binary)
 
-        
 
-            desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
-            size = self.geometry()
-            return int(desktop_size.width() - size.width())
+
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        size = self.geometry()
+        return int(desktop_size.width() - size.width())
+        
 
     def connect_status(self):
         if self.client.client.state() == 3:

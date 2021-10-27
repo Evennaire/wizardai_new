@@ -1,9 +1,26 @@
 import os
+from PyQt5 import QtCore
 
-run_dir = os.path.join(os.path.expanduser("~"), 'Desktop', "wizard实验-test")
-def task1_run():
-    #把slides文件夹下所有ppt导出为pdf格式
-    ppt_dir = os.path.join(run_dir, "slides")
+run_dir = os.path.join(os.path.expanduser("~"), 'Desktop', "wizard实验-user-test")
+
+def receive_file(filedir, binary):
+    filename_len = ord(binary[1].decode()[0])
+    filename = str(binary[2:2+filename_len].data(), 'utf-8')
+    print("Received:", filename)
+
+    binary = binary[2+filename_len:]
+    file = open(os.path.join(filedir, filename), 'wb')
+    file.write(binary)
+    file.close()
+
+
+def task_file(binary):
+    if binary.startsWith(QtCore.QByteArray(1, '1')): # task1
+        task1_dir = os.path.join(run_dir, "slides")
+        receive_file(task1_dir, binary)
+    elif binary.startsWith(QtCore.QByteArray(1, '2')): # task2
+        task2_dir = os.path.join(run_dir, "papers")
+        receive_file(task2_dir, binary)
 
 
 
