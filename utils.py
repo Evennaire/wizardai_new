@@ -74,3 +74,15 @@ class VoicePlayer():
         stream.stop_stream()
         stream.close()
         p.terminate()
+
+    def save(self,path):
+        p = pyaudio.PyAudio()
+        FORMAT = pyaudio.paInt16
+        CHANNELS = 1
+        RATE = 44100
+        wf=wave.open(path,'wb')
+        wf.setnchannels(CHANNELS)
+        wf.setsampwidth(p.get_sample_size(FORMAT))
+        wf.setframerate(RATE)
+        wf.writeframes(self.binary)
+        wf.close()
