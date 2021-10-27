@@ -7,8 +7,11 @@ import time
 import faulthandler
 faulthandler.enable()
 
+from scripts import task1_run, task2_run
+
 sys.path.append("..")
 from utils import VoiceRecorder, VoicePlayer
+
 
 
 class MyServer():
@@ -57,7 +60,7 @@ class MyServer():
     def send_binary(self, binary):
         if len(self.clients) > 0:
             for client in self.clients:  
-                client.sendBinaryMessage(QtCore.QByteArray(binary))
+                client.sendBinaryMessage(binary)
             return True
         return False
 
@@ -158,6 +161,22 @@ class MainWindow(QtWidgets.QMainWindow):
         layout_console = QtWidgets.QVBoxLayout()
         label_console = QtWidgets.QLabel("Console")
 
+        layout_task1 = QtWidgets.QHBoxLayout()
+        # button_task1 = QtWidgets.QPushButton("任务1")
+        # button_task1.clicked.connect(lambda: self.send_message("task1"))
+        button_task1_run = QtWidgets.QPushButton("任务1_run")
+        button_task1_run.clicked.connect(lambda: task1_run(self.server))
+        # layout_task1.addWidget(button_task1)
+        layout_task1.addWidget(button_task1_run)
+
+        layout_task2 = QtWidgets.QHBoxLayout()
+        # button_task2 = QtWidgets.QPushButton("任务2")
+        # button_task2.clicked.connect(lambda: self.send_message("task2"))
+        button_task2_run = QtWidgets.QPushButton("任务2_run")
+        button_task2_run.clicked.connect(lambda: task2_run(self.server))
+        # layout_task2.addWidget(button_task2)
+        layout_task2.addWidget(button_task2_run)
+
         layout_task4 = QtWidgets.QHBoxLayout()
         button_task4 = QtWidgets.QPushButton("任务4")
         button_task4.clicked.connect(lambda: self.send_message("task4"))
@@ -169,14 +188,22 @@ class MainWindow(QtWidgets.QMainWindow):
         layout_task5 = QtWidgets.QHBoxLayout()
         button_task5 = QtWidgets.QPushButton("任务5")
         button_task5.clicked.connect(lambda: self.send_message("task5"))
+        # button_task5_run = QtWidgets.QPushButton("任务4_run")
+        # button_task5_run.clicked.connect(lambda: self.send_message("task4_run"))
         layout_task5.addWidget(button_task5)
+        # layout_task5.addWidget(button_task5_run)
 
         layout_task8 = QtWidgets.QHBoxLayout()
         button_task8 = QtWidgets.QPushButton("任务8")
         button_task8.clicked.connect(lambda: self.send_message("task8"))
+        # button_task5_run = QtWidgets.QPushButton("任务4_run")
+        # button_task5_run.clicked.connect(lambda: self.send_message("task4_run"))
         layout_task8.addWidget(button_task8)
+        # layout_task5.addWidget(button_task5_run)
 
         layout_console.addWidget(label_console)
+        layout_console.addLayout(layout_task1)
+        layout_console.addLayout(layout_task2)
         layout_console.addLayout(layout_task4)
         layout_console.addLayout(layout_task5)
         layout_console.addLayout(layout_task8)
@@ -192,7 +219,6 @@ class MainWindow(QtWidgets.QMainWindow):
         self.log_file = open(os.path.join(prefix, filename), "a", encoding="UTF-8")
         self.voice_dir_path= os.path.join(prefix, log_name)
         os.mkdir(self.voice_dir_path)
-
 
     def save_message_server(self,message):
         self.log_file.write('wizard: ')
@@ -249,7 +275,9 @@ class MainWindow(QtWidgets.QMainWindow):
             return
         if self.recorder:
             self.recorder.stop_record()
-            bdata = self.recorder.get_frame()
+            bdata = QtCore.QByteArray(self.recorder.get_frame())
+            head = QtCore.QByteArray(1,'v')
+            bdata = head + bdata
             self.server.send_binary(bdata)
             del(self.recorder)
             self.recorder = None
@@ -296,10 +324,12 @@ class MainWindow(QtWidgets.QMainWindow):
         cursor.mergeBlockFormat(textBlockFormat)
         self.text_edit.setTextCursor(cursor)
         self.save_voice_client(binary)
-        
+
         if QtWidgets.QMessageBox.question(self, u'新语音消息', u"您有一条来自智能助手的语音消息。是否播放？", QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No, QtWidgets.QMessageBox.Yes) == QtWidgets.QMessageBox.Yes:
             player = VoicePlayer(binary)
             player.start()
+
+            
 
     def closeEvent(self, event):
         self.log_file.close()

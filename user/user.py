@@ -6,9 +6,12 @@ from PyQt5 import QtCore, QtWebSockets, QtNetwork, QtGui, QtWidgets, Qt
 import faulthandler
 faulthandler.enable()
 
-# from scripts import task4_run, task_file, run_dir
+from scripts import task4_run, task_file, run_dir
 sys.path.append("..") 
 from utils import VoiceRecorder, VoicePlayer
+
+
+
 
 class Dialog_4(QtWidgets.QDialog):
     signal = QtCore.pyqtSignal(int)
@@ -266,7 +269,8 @@ class MyClient():
         self.ui.raise_()
         self.ui.activateWindow()
         width = self.ui.receive_binary(message)
-        # self.ui.move(width, 0)
+        self.ui.move(width, 0)
+
 
     def error(self, error_code):
         print(f"ERROR: {error_code} {self.client.errorString()}")
@@ -435,20 +439,31 @@ class MainWindow_Client(QtWidgets.QMainWindow):
         return int(desktop_size.width() - size.width())
 
     def receive_binary(self, binary):
-        message = "（语音消息）"
-        self.text_edit.append(f"{message}")
-        cursor = self.text_edit.textCursor()
-        textBlockFormat = cursor.blockFormat()
-        textBlockFormat.setAlignment(QtCore.Qt.AlignLeft)
-        textBlockFormat.setLeftMargin(0)
-        textBlockFormat.setTopMargin(3)
-        textBlockFormat.setBottomMargin(3)
-        cursor.mergeBlockFormat(textBlockFormat)
-        self.text_edit.setTextCursor(cursor)
+        if binary.startsWith(QtCore.QByteArray(1, 'v')):
+            binary = binary[1:]
+            message = "（语音消息）"
+            self.text_edit.append(f"{message}")
+            cursor = self.text_edit.textCursor()
+            textBlockFormat = cursor.blockFormat()
+            textBlockFormat.setAlignment(QtCore.Qt.AlignLeft)
+            textBlockFormat.setLeftMargin(0)
+            textBlockFormat.setTopMargin(3)
+            textBlockFormat.setBottomMargin(3)
+            cursor.mergeBlockFormat(textBlockFormat)
+            self.text_edit.setTextCursor(cursor)
+            
+            if QtWidgets.QMessageBox.question(self, u'新语音消息', u"您有一条来自智能助手的语音消息。是否播放？", QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No, QtWidgets.QMessageBox.Yes) == QtWidgets.QMessageBox.Yes:
+                player = VoicePlayer(binary)
+                player.start()
+        else:
+            task_file(binary)
+
+
+
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        size = self.geometry()
+        return int(desktop_size.width() - size.width())
         
-        if QtWidgets.QMessageBox.question(self, u'新语音消息', u"您有一条来自智能助手的语音消息。是否播放？", QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No, QtWidgets.QMessageBox.Yes) == QtWidgets.QMessageBox.Yes:
-            player = VoicePlayer(binary)
-            player.start()
 
     def connect_status(self):
         if self.client.client.state() == 3:
@@ -489,7 +504,10 @@ class MainWindow_Client(QtWidgets.QMainWindow):
         list3 = {0 : "0.5", 1 : "0.75", 2 : "1.0", 3 : "1.5", 4 : "2.0", 5 : "3.0"}
 
         # print(f"task 8 result: {list1.get(result1,None)} {list2.get(result2,None)} {list3.get(result3,None)}")
-        self.send_message(f"字体为{list1.get(result1,None)}，字号为{list2.get(result1,None)}，行距为{list3.get(result1,None)}")
+        if list1.get(result1,None) != -1:
+            self.send_message(f"字体为{list1.get(result1,None)}，字号为{list2.get(result1,None)}，行距为{list3.get(result1,None)}")
+        else:
+            print("取消")
 
 
 
