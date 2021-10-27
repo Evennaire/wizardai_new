@@ -6,9 +6,222 @@ from PyQt5 import QtCore, QtWebSockets, QtNetwork, QtGui, QtWidgets, Qt
 import faulthandler
 faulthandler.enable()
 
-
+# from scripts import task4_run, task_file, run_dir
 sys.path.append("..") 
 from utils import VoiceRecorder, VoicePlayer
+
+class Dialog_4(QtWidgets.QDialog):
+    signal = QtCore.pyqtSignal(int)
+
+    def __init__(self,parent=None):
+        super(Dialog_4, self).__init__(parent)
+        self.build()
+
+    def build(self):
+        self.setWindowTitle("Dialog_4")
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        self.resize(int(desktop_size.width()*0.3), int(desktop_size.height()*0.15))
+        layout = QtWidgets.QVBoxLayout()
+
+        question = QtWidgets.QHBoxLayout()
+        panel = QtWidgets.QLabel()
+        panel.setText("您是否希望将“图片”文件夹中的以下格式的文件更改为png格式？")
+        question.addWidget(panel)
+        layout.addLayout(question)
+
+        #choice = QtWidgets.QHBoxLayout()
+        self.btn1 = QtWidgets.QRadioButton('jpg和jpeg')
+        #默认选中btn1
+        self.btn1.setChecked(True)
+        #toggled信号与槽函数绑定
+        self.btn1.toggled.connect(lambda :self.btnstate(self.btn1))
+        layout.addWidget(self.btn1)
+
+        self.btn2 = QtWidgets.QRadioButton('仅jpeg')
+        self.btn2.toggled.connect(lambda: self.btnstate(self.btn2))
+        layout.addWidget(self.btn2)
+
+        layout_confirm = QtWidgets.QHBoxLayout()
+        self.okBtn=QtWidgets.QPushButton("确定")
+        self.cancelBtn=QtWidgets.QPushButton("取消")
+        #绑定事件
+        self.okBtn.clicked.connect(self.ok)
+        self.cancelBtn.clicked.connect(self.cancel)
+        layout_confirm.addWidget(self.okBtn)
+        layout_confirm.addWidget(self.cancelBtn)
+        layout.addLayout(layout_confirm)
+
+        self.setLayout(layout)
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        size = self.geometry()
+        self.move(int(desktop_size.width() - size.width()),0)
+
+    def btnstate(self,btn):
+        return 
+                
+    def ok(self, result):
+        if self.btn1.isChecked() == True:
+            result = 0
+        elif self.btn2.isChecked() == True:
+            result = 1
+        else:
+            result = -1
+        self.signal.emit(result)
+        self.close()
+        
+    def cancel(self):
+        result = -1
+        self.signal.emit(result)
+        self.close()
+    
+
+
+class Dialog_5(QtWidgets.QDialog):
+    signal = QtCore.pyqtSignal(int)
+
+    def __init__(self,parent=None):
+        super(Dialog_5, self).__init__(parent)
+        self.build()
+    
+    def build(self):
+        self.setWindowTitle("Dialog_5")
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        self.resize(int(desktop_size.width()*0.3), int(desktop_size.height()*0.3))
+        layout = QtWidgets.QVBoxLayout()
+
+        question = QtWidgets.QHBoxLayout()
+        panel = QtWidgets.QLabel()
+        panel.setText("您是否希望按照下图中方式进行数据汇总？")
+        question.addWidget(panel)
+        layout.addLayout(question)
+
+        picture = QtWidgets.QVBoxLayout()
+        pic = QtWidgets.QLabel()
+        pic.setPixmap(QtGui.QPixmap("../image/voice1.png"))
+        pic.setScaledContents(True)
+        picture.addWidget(pic)
+        layout.addLayout(picture)
+
+        # 是否要增加是否选项？
+        layout_confirm = QtWidgets.QHBoxLayout()
+        self.okBtn=QtWidgets.QPushButton("是")
+        self.cancelBtn=QtWidgets.QPushButton("否")
+        #绑定事件
+        self.okBtn.clicked.connect(self.ok)
+        self.cancelBtn.clicked.connect(self.cancel)
+        layout_confirm.addWidget(self.okBtn)
+        layout_confirm.addWidget(self.cancelBtn)
+        layout.addLayout(layout_confirm)
+
+        self.setLayout(layout)
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        size = self.geometry()
+        self.move(int(desktop_size.width() - size.width()),0)
+        
+
+    def ok(self):
+        result = 0
+        self.signal.emit(result)
+        self.close()
+        
+    def cancel(self):
+        result = 1
+        self.signal.emit(result)
+        self.close()
+
+
+
+class Dialog_8(QtWidgets.QDialog):
+    signal = QtCore.pyqtSignal(int,int,int)
+
+    def __init__(self,parent=None):
+        super(Dialog_8, self).__init__(parent)
+        self.build()
+    
+    def build(self):
+        self.setWindowTitle("Dialog_8")
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        self.resize(int(desktop_size.width()*0.3), int(desktop_size.height()*0.3))
+        layout = QtWidgets.QVBoxLayout()
+
+        question = QtWidgets.QHBoxLayout()
+        panel = QtWidgets.QLabel()
+        panel.setText("您是否希望按照以下参数修改word文档中正文部分的格式？")
+        question.addWidget(panel)
+        layout.addLayout(question)
+
+        typeface = QtWidgets.QVBoxLayout()
+        e1 = QtWidgets.QLabel()
+        e1.setText("")
+        panel_tf = QtWidgets.QLabel()
+        panel_tf.setText("字体")
+        self.cb_tf = QtWidgets.QComboBox()
+        self.cb_tf.addItems(['宋体','黑体','其它'])
+        self.cb_tf.currentIndexChanged.connect(self.selectionchange_tf)
+        typeface.addWidget(e1)
+        typeface.addWidget(panel_tf)
+        typeface.addWidget(self.cb_tf)
+        layout.addLayout(typeface)
+
+        typesize = QtWidgets.QVBoxLayout()
+        panel_ts = QtWidgets.QLabel()
+        panel_ts.setText("字号")
+        self.cb_ts = QtWidgets.QComboBox()
+        self.cb_ts.addItems(['三号','小三','四号','小四', '五号','小五'])
+        self.cb_ts.setCurrentIndex(4)
+        self.cb_ts.currentIndexChanged.connect(self.selectionchange_ts)
+        typeface.addWidget(panel_ts)
+        typeface.addWidget(self.cb_ts)
+        layout.addLayout(typesize)
+
+        linespacing = QtWidgets.QVBoxLayout()
+        panel_ls = QtWidgets.QLabel()
+        panel_ls.setText("行距")
+        self.cb_ls = QtWidgets.QComboBox()
+        self.cb_ls.addItems(['0.5','0.75','1.0','1.5', '2.0','3.0'])
+        self.cb_ls.setCurrentIndex(2)
+        self.cb_ls.currentIndexChanged.connect(self.selectionchange_ls)
+        typeface.addWidget(panel_ls)
+        typeface.addWidget(self.cb_ls)
+        layout.addLayout(linespacing)
+
+        layout_confirm = QtWidgets.QHBoxLayout()
+        self.okBtn=QtWidgets.QPushButton("确定")
+        self.cancelBtn=QtWidgets.QPushButton("取消")
+        #绑定事件
+        self.okBtn.clicked.connect(self.ok)
+        self.cancelBtn.clicked.connect(self.cancel)
+        layout_confirm.addWidget(self.okBtn)
+        layout_confirm.addWidget(self.cancelBtn)
+        layout.addLayout(layout_confirm)
+
+        self.setLayout(layout)
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        size = self.geometry()
+        self.move(int(desktop_size.width() - size.width()),0)
+
+    
+    def ok(self):
+        index_tf = self.cb_tf.currentIndex()
+        index_ts = self.cb_ts.currentIndex()
+        index_ls = self.cb_ls.currentIndex()
+        
+        self.signal.emit(index_tf,index_ts,index_ls)
+        self.close()
+        
+    def cancel(self):
+        self.signal.emit(-1,-1,-1)
+        self.close()
+
+    def selectionchange_tf(self,i):
+        return self.cb_tf.currentIndex()
+    
+    def selectionchange_ts(self,i):
+        return self.cb_ts.currentIndex()
+
+    def selectionchange_ls(self,i):
+        return self.cb_ls.currentIndex()
+
 
 
 class MyClient():
@@ -41,17 +254,19 @@ class MyClient():
         return False
 
     def receive_message(self, message):
-        self.ui.showNormal()
-        self.ui.setFocus()
-        self.ui.receive_message(message)
+        width = self.ui.receive_message(message)
+        if width != None:
+            self.ui.showNormal()
+            self.ui.setFocus()
+            self.ui.move(width, 0)
     
     def receive_binary(self, message):
         self.ui.showNormal()
         self.ui.setFocus(True)
         self.ui.raise_()
         self.ui.activateWindow()
-        self.ui.receive_binary(message)
-
+        width = self.ui.receive_binary(message)
+        # self.ui.move(width, 0)
 
     def error(self, error_code):
         print(f"ERROR: {error_code} {self.client.errorString()}")
@@ -119,6 +334,15 @@ class MainWindow_Client(QtWidgets.QMainWindow):
         layout.addLayout(layout_line)
         self.line_edit.returnPressed.connect(button_send.click)
 
+        layout_send = QtWidgets.QHBoxLayout()
+        button_yes = QtWidgets.QPushButton("是")
+        button_yes.clicked.connect(lambda: self.send_message("是"))
+        button_no = QtWidgets.QPushButton("否")
+        button_no.clicked.connect(lambda: self.send_message("否"))
+        layout_send.addWidget(button_yes)
+        layout_send.addWidget(button_no)
+        layout.addLayout(layout_send)
+
         layout_console = QtWidgets.QVBoxLayout()
         label_console = QtWidgets.QLabel("Console")
         # layout_console.addWidget(label_console)
@@ -130,10 +354,9 @@ class MainWindow_Client(QtWidgets.QMainWindow):
         else:
             self.client.connect(self.line_edit_ip.text())
 
-    def send_message(self):
-        message = self.line_edit.text()
+    def send_message(self, message=""):
         if message == "":
-            return
+            message = self.line_edit.text()
         if self.client.send_message(message):
             self.text_edit.append(f"{message}")
             cursor = self.text_edit.textCursor()
@@ -149,32 +372,80 @@ class MainWindow_Client(QtWidgets.QMainWindow):
             self.line_edit.clear()
 
     def send_voice(self):
-        if self.recorder:
+        if self.recorder: # voice recording end
             self.recorder.stop_record()
             bdata = self.recorder.get_frame()
             self.client.send_binary(bdata)
             del(self.recorder)
             self.recorder = None
             self.button_send_voice.setIcon(QtGui.QIcon("../image/voice1.png"))
-        else:
+
+            message = "（语音消息）"
+            self.text_edit.append(f"{message}")
+            cursor = self.text_edit.textCursor()
+            textBlockFormat = cursor.blockFormat()
+            textBlockFormat.setAlignment(QtCore.Qt.AlignRight)
+            textBlockFormat.setRightMargin(0)
+            textBlockFormat.setTopMargin(3)
+            textBlockFormat.setBottomMargin(3)
+            cursor.mergeBlockFormat(textBlockFormat)
+            self.text_edit.setTextCursor(cursor)
+        else: # voice recording start 
             self.recorder = VoiceRecorder()
             self.recorder.start_record()
             self.button_send_voice.setIcon(QtGui.QIcon("../image/voice2.png"))
 
 
     def receive_message(self, message):
+        if message == "task4":
+            dialog = Dialog_4()
+            dialog.signal.connect(self.task4)
+            dialog.exec_()
+            return None
+        if message == "task5":
+            dialog = Dialog_5()
+            dialog.signal.connect(self.task5)
+            dialog.exec_()
+            return None
+        if message == "task8":
+            dialog = Dialog_8()
+            dialog.signal.connect(self.task8)
+            dialog.exec_()
+            return None
+        elif message == "task4_run":
+            task4_run()
+            return None
+        elif message == "task1_run":
+            task1_run()
+            return None
+        else:
+            self.text_edit.append(f"{message}")
+            cursor = self.text_edit.textCursor()
+            textBlockFormat = cursor.blockFormat()
+            textBlockFormat.setAlignment(QtCore.Qt.AlignLeft)
+            textBlockFormat.setRightMargin(int(self.width()*0.3))
+            textBlockFormat.setLeftMargin(0)
+            textBlockFormat.setTopMargin(3)
+            textBlockFormat.setBottomMargin(3)
+            cursor.mergeBlockFormat(textBlockFormat)
+            self.text_edit.setTextCursor(cursor)
+
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        size = self.geometry()
+        return int(desktop_size.width() - size.width())
+
+    def receive_binary(self, binary):
+        message = "（语音消息）"
         self.text_edit.append(f"{message}")
         cursor = self.text_edit.textCursor()
         textBlockFormat = cursor.blockFormat()
         textBlockFormat.setAlignment(QtCore.Qt.AlignLeft)
-        textBlockFormat.setRightMargin(int(self.width()*0.3))
         textBlockFormat.setLeftMargin(0)
         textBlockFormat.setTopMargin(3)
         textBlockFormat.setBottomMargin(3)
         cursor.mergeBlockFormat(textBlockFormat)
         self.text_edit.setTextCursor(cursor)
-
-    def receive_binary(self, binary):
+        
         if QtWidgets.QMessageBox.question(self, u'新语音消息', u"您有一条来自智能助手的语音消息。是否播放？", QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No, QtWidgets.QMessageBox.Yes) == QtWidgets.QMessageBox.Yes:
             player = VoicePlayer(binary)
             player.start()
@@ -191,6 +462,35 @@ class MainWindow_Client(QtWidgets.QMainWindow):
 
     def closeEvent(self, event):
         self.client.disconnect()
+
+    def task4(self, result):
+        if result == 0:
+            # print(f"task 4 result: jpg和jpeg")
+            self.send_message("jpg和jpeg")
+        elif result == 1:
+            # print(f"task 4 result: 仅jpeg")
+            self.send_message("仅jpeg")
+        elif result == -1:
+            # print(f"task 4 result: 点击取消")
+            self.send_message("取消")
+        # self.lineEdit_emit.setText(result)
+
+    def task5(self, result):
+        if result == 0:
+            # print(f"task 5 result: 是")
+            self.send_message("是")
+        elif result == 1:
+            # print(f"task 5 result: 否")
+            self.send_message("否")
+        
+    def task8(self, result1, result2, result3):
+        list1 = {0 : "宋体", 1 : "黑体", 2 : "其它"}
+        list2 = {0 : "三号", 1 : "小三", 2 : "四号", 3 : "小四", 4 : "五号", 5 : "小五"}
+        list3 = {0 : "0.5", 1 : "0.75", 2 : "1.0", 3 : "1.5", 4 : "2.0", 5 : "3.0"}
+
+        # print(f"task 8 result: {list1.get(result1,None)} {list2.get(result2,None)} {list3.get(result3,None)}")
+        self.send_message(f"字体为{list1.get(result1,None)}，字号为{list2.get(result1,None)}，行距为{list3.get(result1,None)}")
+
 
 
 if __name__ == '__main__':

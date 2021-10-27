@@ -3,7 +3,7 @@ import sys
 import threading
 import pyaudio
 from PyQt5 import QtCore, QtWebSockets, QtNetwork, QtGui, QtWidgets
-
+import time
 import faulthandler
 faulthandler.enable()
 
@@ -80,6 +80,7 @@ class MyServer():
         self.clientConnection.binaryMessageReceived.connect(self.receive_binary)
         self.clients.append(self.clientConnection)
         self.ui.label_connect.setText("Connected")
+        self.ui.init_message()
 
     def socketDisconnected(self):
         print("INFO: socket disconnected")
@@ -106,7 +107,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.show()
         self.build()
         self.server.setup()
-        self.recorder = None
+        self.recorder = None                
 
     def build(self):
         # central widget: widget
@@ -144,7 +145,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.line_edit = QtWidgets.QLineEdit()
         self.line_edit.setClearButtonEnabled(True)
         button_send = QtWidgets.QPushButton("Send")
-        button_send.clicked.connect(self.send_message)
+        button_send.clicked.connect(lambda: self.send_message("button"))
         self.button_send_voice = QtWidgets.QPushButton("")
         self.button_send_voice.setIcon(QtGui.QIcon("../image/voice1.png"))
         self.button_send_voice.clicked.connect(self.send_voice)
@@ -156,28 +157,91 @@ class MainWindow(QtWidgets.QMainWindow):
 
         layout_console = QtWidgets.QVBoxLayout()
         label_console = QtWidgets.QLabel("Console")
-        # layout_console.addWidget(label_console)
+
+        layout_task4 = QtWidgets.QHBoxLayout()
+        button_task4 = QtWidgets.QPushButton("任务4")
+        button_task4.clicked.connect(lambda: self.send_message("task4"))
+        button_task4_run = QtWidgets.QPushButton("任务4_run")
+        button_task4_run.clicked.connect(lambda: self.send_message("task4_run"))
+        layout_task4.addWidget(button_task4)
+        layout_task4.addWidget(button_task4_run)
+
+        layout_task5 = QtWidgets.QHBoxLayout()
+        button_task5 = QtWidgets.QPushButton("任务5")
+        button_task5.clicked.connect(lambda: self.send_message("task5"))
+        layout_task5.addWidget(button_task5)
+
+        layout_task8 = QtWidgets.QHBoxLayout()
+        button_task8 = QtWidgets.QPushButton("任务8")
+        button_task8.clicked.connect(lambda: self.send_message("task8"))
+        layout_task8.addWidget(button_task8)
+
+        layout_console.addWidget(label_console)
+        layout_console.addLayout(layout_task4)
+        layout_console.addLayout(layout_task5)
+        layout_console.addLayout(layout_task8)
+
         layout.addLayout(layout_console)
 
+    def init_message(self):
+        prefix = os.path.join(os.path.dirname(__file__), '../log')
+        if not os.path.exists(prefix):
+            os.mkdir(prefix)
+        log_name = "log_" + time.strftime('%m%d%H%M%S', time.localtime(time.time()))
+        filename = log_name+'.txt'
+        self.log_file = open(os.path.join(prefix, filename), "a", encoding="UTF-8")
+        self.voice_dir_path= os.path.join(prefix, log_name)
+        os.mkdir(self.voice_dir_path)
 
-    def send_message(self):
-        message = self.line_edit.text()
-        if message == "":
+
+    def save_message_server(self,message):
+        self.log_file.write('wizard: ')
+        self.log_file.write(message)
+        self.log_file.write('\n')
+
+    def save_message_client(self,message):
+        self.log_file.write('user: ')
+        self.log_file.write(message)
+        self.log_file.write('\n')
+
+    def save_voice_server(self,binary):
+        voice_name= "voice_"+time.strftime('%m%d%H%M%S', time.localtime(time.time()))
+        self.log_file.write('wizard: ')
+        self.log_file.write(voice_name)
+        self.log_file.write('\n')
+        player = VoicePlayer(binary)
+        player.save(self.voice_dir_path+"/"+voice_name+"_wizard.wav")
+
+    def save_voice_client(self,binary):
+        voice_name= "voice_"+time.strftime('%m%d%H%M%S', time.localtime(time.time()))
+        self.log_file.write('user: ')
+        self.log_file.write(voice_name)
+        self.log_file.write('\n')
+        player = VoicePlayer(binary)
+        player.save(self.voice_dir_path + "/" + voice_name + "_user.wav")
+
+    def send_message(self, message):
+        if message == "button":
+            message = self.line_edit.text()
+        if message == "" or message == False:
             return
         if self.server.send_message(message):
-            self.text_edit.append(f"{message}")
-            cursor = self.text_edit.textCursor()
-            textBlockFormat = cursor.blockFormat()
-            textBlockFormat.setAlignment(QtCore.Qt.AlignRight)
-            textBlockFormat.setLeftMargin(int(self.width()*0.3))
-            textBlockFormat.setRightMargin(0)
-            textBlockFormat.setTopMargin(3)
-            textBlockFormat.setBottomMargin(3)
-            # textBlockFormat.setBackground(QtCore.Qt.cyan)
-            cursor.mergeBlockFormat(textBlockFormat)
-            self.text_edit.setTextCursor(cursor)
+            if not message.startswith("task"):
+                self.text_edit.append(f"{message}")
+                cursor = self.text_edit.textCursor()
+                textBlockFormat = cursor.blockFormat()
+                textBlockFormat.setAlignment(QtCore.Qt.AlignRight)
+                textBlockFormat.setLeftMargin(int(self.width()*0.3))
+                textBlockFormat.setRightMargin(0)
+                textBlockFormat.setTopMargin(3)
+                textBlockFormat.setBottomMargin(3)
+                # textBlockFormat.setBackground(QtCore.Qt.cyan)
+                cursor.mergeBlockFormat(textBlockFormat)
+                self.text_edit.setTextCursor(cursor)
 
-            self.line_edit.clear()
+                self.line_edit.clear()
+
+            self.save_message_server(message)
 
 
     def send_voice(self):
@@ -190,11 +254,22 @@ class MainWindow(QtWidgets.QMainWindow):
             del(self.recorder)
             self.recorder = None
             self.button_send_voice.setIcon(QtGui.QIcon("../image/voice1.png"))
+
+            message = "（语音消息）"
+            self.text_edit.append(f"{message}")
+            cursor = self.text_edit.textCursor()
+            textBlockFormat = cursor.blockFormat()
+            textBlockFormat.setAlignment(QtCore.Qt.AlignRight)
+            textBlockFormat.setRightMargin(0)
+            textBlockFormat.setTopMargin(3)
+            textBlockFormat.setBottomMargin(3)
+            cursor.mergeBlockFormat(textBlockFormat)
+            self.text_edit.setTextCursor(cursor)
+            self.save_voice_server(bdata)
         else:
             self.recorder = VoiceRecorder()
             self.recorder.start_record()
             self.button_send_voice.setIcon(QtGui.QIcon("../image/voice2.png"))
-
 
     def receive_message(self, message):
         self.text_edit.append(f"{message}")
@@ -207,14 +282,27 @@ class MainWindow(QtWidgets.QMainWindow):
         textBlockFormat.setBottomMargin(3)
         cursor.mergeBlockFormat(textBlockFormat)
         self.text_edit.setTextCursor(cursor)
-
+        self.save_message_client(message)
 
     def receive_binary(self, binary):
+        message = "（语音消息）"
+        self.text_edit.append(f"{message}")
+        cursor = self.text_edit.textCursor()
+        textBlockFormat = cursor.blockFormat()
+        textBlockFormat.setAlignment(QtCore.Qt.AlignLeft)
+        textBlockFormat.setLeftMargin(0)
+        textBlockFormat.setTopMargin(3)
+        textBlockFormat.setBottomMargin(3)
+        cursor.mergeBlockFormat(textBlockFormat)
+        self.text_edit.setTextCursor(cursor)
+        self.save_voice_client(binary)
+        
         if QtWidgets.QMessageBox.question(self, u'新语音消息', u"您有一条来自智能助手的语音消息。是否播放？", QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No, QtWidgets.QMessageBox.Yes) == QtWidgets.QMessageBox.Yes:
             player = VoicePlayer(binary)
             player.start()
 
     def closeEvent(self, event):
+        self.log_file.close()
         self.server.close()
 
 
