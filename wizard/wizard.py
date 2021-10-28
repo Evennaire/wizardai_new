@@ -110,7 +110,8 @@ class MainWindow(QtWidgets.QMainWindow):
         self.show()
         self.build()
         self.server.setup()
-        self.recorder = None                
+        self.recorder = None
+        self.log_file = None           
 
     def build(self):
         # central widget: widget
@@ -350,7 +351,8 @@ class MainWindow(QtWidgets.QMainWindow):
             
 
     def closeEvent(self, event):
-        self.log_file.close()
+        if self.log_file != None:
+            self.log_file.close()
         self.server.close()
 
 

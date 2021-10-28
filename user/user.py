@@ -261,6 +261,8 @@ class MyClient():
         if width != None:
             self.ui.showNormal()
             self.ui.setFocus()
+            self.ui.activateWindow()
+            self.ui.raise_()
             self.ui.move(width, 0)
     
     def receive_binary(self, message):
