@@ -7,7 +7,7 @@ import time
 import faulthandler
 faulthandler.enable()
 
-from scripts import task1_run, task2_run
+from scripts import task1_run, task2_run, task8_run, task9_run
 
 sys.path.append("..")
 from utils import VoiceRecorder, VoicePlayer
@@ -193,20 +193,38 @@ class MainWindow(QtWidgets.QMainWindow):
         layout_task5.addWidget(button_task5)
         # layout_task5.addWidget(button_task5_run)
 
-        layout_task8 = QtWidgets.QHBoxLayout()
-        button_task8 = QtWidgets.QPushButton("任务8")
-        button_task8.clicked.connect(lambda: self.send_message("task8"))
+        layout_task7 = QtWidgets.QHBoxLayout()
+        button_task7 = QtWidgets.QPushButton("任务7")
+        button_task7.clicked.connect(lambda: self.send_message("task7"))
         # button_task5_run = QtWidgets.QPushButton("任务4_run")
         # button_task5_run.clicked.connect(lambda: self.send_message("task4_run"))
-        layout_task8.addWidget(button_task8)
+        layout_task7.addWidget(button_task7)
         # layout_task5.addWidget(button_task5_run)
+
+        layout_task8 = QtWidgets.QHBoxLayout()
+        # button_task8 = QtWidgets.QPushButton("任务8")
+        # button_task8.clicked.connect(lambda: self.send_message("task8"))
+        button_task8_run = QtWidgets.QPushButton("任务8_run")
+        button_task8_run.clicked.connect(lambda: task8_run(self.server))
+        # layout_task8.addWidget(button_task8)
+        layout_task8.addWidget(button_task8_run)
+
+        layout_task9 = QtWidgets.QHBoxLayout()
+        # button_task9 = QtWidgets.QPushButton("任务9")
+        # button_task9.clicked.connect(lambda: self.send_message("task9"))
+        button_task9_run = QtWidgets.QPushButton("任务9_run")
+        button_task9_run.clicked.connect(lambda: task9_run(self.server))
+        # layout_task9.addWidget(button_task8)
+        layout_task9.addWidget(button_task9_run)
 
         layout_console.addWidget(label_console)
         layout_console.addLayout(layout_task1)
         layout_console.addLayout(layout_task2)
         layout_console.addLayout(layout_task4)
         layout_console.addLayout(layout_task5)
+        layout_console.addLayout(layout_task7)
         layout_console.addLayout(layout_task8)
+        layout_console.addLayout(layout_task9)
 
         layout.addLayout(layout_console)
 

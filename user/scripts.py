@@ -21,6 +21,12 @@ def task_file(binary):
     elif binary.startsWith(QtCore.QByteArray(1, '2')): # task2
         task2_dir = os.path.join(run_dir, "papers")
         receive_file(task2_dir, binary)
+    elif binary.startsWith(QtCore.QByteArray(1, '8')): # task8
+        task8_dir = run_dir
+        receive_file(task8_dir, binary)
+    elif binary.startsWith(QtCore.QByteArray(1, '9')): # task9
+        task9_dir = run_dir
+        receive_file(task9_dir, binary)
 
 
 

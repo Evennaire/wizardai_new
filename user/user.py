@@ -87,13 +87,13 @@ class Dialog_5(QtWidgets.QDialog):
 
         question = QtWidgets.QHBoxLayout()
         panel = QtWidgets.QLabel()
-        panel.setText("您是否希望按照下图中方式进行数据汇总？")
+        panel.setText("您是否需要将左图所示的位置的数据汇总到右图所示的位置中？")
         question.addWidget(panel)
         layout.addLayout(question)
 
         picture = QtWidgets.QVBoxLayout()
         pic = QtWidgets.QLabel()
-        pic.setPixmap(QtGui.QPixmap("../image/voice1.png"))
+        pic.setPixmap(QtGui.QPixmap("../image/task5.png"))
         picture.addWidget(pic)
         layout.addLayout(picture)
 
@@ -122,7 +122,7 @@ class Dialog_5(QtWidgets.QDialog):
 
 
 
-class Dialog_8(QtWidgets.QDialog):
+class Dialog_7(QtWidgets.QDialog):
     signal = QtCore.pyqtSignal(int,int,int)
     # signal_2 = QtCore.pyqtSignal(int)
     # signal_3 = QtCore.pyqtSignal(int)
@@ -350,6 +350,8 @@ class MainWindow_Client(QtWidgets.QMainWindow):
     def send_message(self, message=""):
         if message == "":
             message = self.line_edit.text()
+        if message == "":
+            return
         if self.client.send_message(message):
             self.text_edit.append(f"{message}")
             cursor = self.text_edit.textCursor()
@@ -400,11 +402,11 @@ class MainWindow_Client(QtWidgets.QMainWindow):
             dialog.signal.connect(self.task5)
             dialog.exec_()
             return None
-        if message == "task8":
+        if message == "task7":
             dialog = Dialog_8()
-            dialog.signal.connect(self.task8)
-            # dialog.signal_2.connect(self.task8)
-            # dialog.signal_3.connect(self.task8)
+            dialog.signal.connect(self.task7)
+            # dialog.signal_2.connect(self.task7)
+            # dialog.signal_3.connect(self.task7)
             dialog.exec_()
             return None
         elif message == "task4_run":
@@ -472,24 +474,30 @@ class MainWindow_Client(QtWidgets.QMainWindow):
     def task4(self, result):
         if result == 0:
             print(f"task 4 result: jpg和jpeg")
+            self.send_message("jpg和jpeg")
         elif result == 1:
             print(f"task 4 result: 仅jpeg")
+            self.send_message("仅jpeg")
         elif result == -1:
             print(f"task 4 result: 点击取消")
+            self.send_message("点击取消")
         # self.lineEdit_emit.setText(result)
 
     def task5(self, result):
         if result == 0:
             print(f"task 5 result: 是")
+            self.send_message("是")
         elif result == 1:
             print(f"task 5 result: 否")
+            self.send_message("否")
         
-    def task8(self, result1, result2, result3):
+    def task7(self, result1, result2, result3):
         list1 = {0 : "宋体", 1 : "黑体", 2 : "其它"}
         list2 = {0 : "三号", 1 : "小三", 2 : "四号", 3 : "小四", 4 : "五号", 5 : "小五"}
         list3 = {0 : "0.5", 1 : "0.75", 2 : "1.0", 3 : "1.5", 4 : "2.0", 5 : "3.0"}
 
         print(f"task 8 result: {list1.get(result1,None)} {list2.get(result2,None)} {list3.get(result3,None)}")
+        self.send_message(f"{list1.get(result1,None)} {list2.get(result2,None)} {list3.get(result3,None)}")
 
 
 
