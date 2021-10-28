@@ -21,7 +21,9 @@ class Dialog_4(QtWidgets.QDialog):
         self.build()
 
     def build(self):
-        self.setWindowTitle("Dialog_8")
+        self.setWindowTitle("Dialog_4")
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        self.resize(int(desktop_size.width()*0.3), int(desktop_size.height()*0.15))
         layout = QtWidgets.QVBoxLayout()
 
         question = QtWidgets.QHBoxLayout()
@@ -53,6 +55,9 @@ class Dialog_4(QtWidgets.QDialog):
         layout.addLayout(layout_confirm)
 
         self.setLayout(layout)
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        size = self.geometry()
+        self.move(int(desktop_size.width() - size.width()),0)
 
     def btnstate(self,btn):
         return 
@@ -83,6 +88,8 @@ class Dialog_5(QtWidgets.QDialog):
     
     def build(self):
         self.setWindowTitle("Dialog_5")
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        self.resize(int(desktop_size.width()*0.3), int(desktop_size.height()*0.3))
         layout = QtWidgets.QVBoxLayout()
 
         question = QtWidgets.QHBoxLayout()
@@ -94,6 +101,7 @@ class Dialog_5(QtWidgets.QDialog):
         picture = QtWidgets.QVBoxLayout()
         pic = QtWidgets.QLabel()
         pic.setPixmap(QtGui.QPixmap("../image/voice1.png"))
+        pic.setScaledContents(True)
         picture.addWidget(pic)
         layout.addLayout(picture)
 
@@ -109,6 +117,10 @@ class Dialog_5(QtWidgets.QDialog):
         layout.addLayout(layout_confirm)
 
         self.setLayout(layout)
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        size = self.geometry()
+        self.move(int(desktop_size.width() - size.width()),0)
+        
 
     def ok(self):
         result = 0
@@ -124,9 +136,6 @@ class Dialog_5(QtWidgets.QDialog):
 
 class Dialog_8(QtWidgets.QDialog):
     signal = QtCore.pyqtSignal(int,int,int)
-    # signal_2 = QtCore.pyqtSignal(int)
-    # signal_3 = QtCore.pyqtSignal(int)
-
 
     def __init__(self,parent=None):
         super(Dialog_8, self).__init__(parent)
@@ -134,6 +143,8 @@ class Dialog_8(QtWidgets.QDialog):
     
     def build(self):
         self.setWindowTitle("Dialog_8")
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        self.resize(int(desktop_size.width()*0.3), int(desktop_size.height()*0.3))
         layout = QtWidgets.QVBoxLayout()
 
         question = QtWidgets.QHBoxLayout()
@@ -188,6 +199,9 @@ class Dialog_8(QtWidgets.QDialog):
         layout.addLayout(layout_confirm)
 
         self.setLayout(layout)
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        size = self.geometry()
+        self.move(int(desktop_size.width() - size.width()),0)
 
     
     def ok(self):
@@ -195,10 +209,7 @@ class Dialog_8(QtWidgets.QDialog):
         index_ts = self.cb_ts.currentIndex()
         index_ls = self.cb_ls.currentIndex()
         
-        # print(index_tf, index_ts, index_ls)
         self.signal.emit(index_tf,index_ts,index_ls)
-        # self.signal_2.emit(index_ts)
-        # self.signal_3.emit(index_ls)
         self.close()
         
     def cancel(self):
@@ -403,8 +414,6 @@ class MainWindow_Client(QtWidgets.QMainWindow):
         if message == "task8":
             dialog = Dialog_8()
             dialog.signal.connect(self.task8)
-            # dialog.signal_2.connect(self.task8)
-            # dialog.signal_3.connect(self.task8)
             dialog.exec_()
             return None
         elif message == "task4_run":
@@ -471,25 +480,34 @@ class MainWindow_Client(QtWidgets.QMainWindow):
 
     def task4(self, result):
         if result == 0:
-            print(f"task 4 result: jpg和jpeg")
+            # print(f"task 4 result: jpg和jpeg")
+            self.send_message("jpg和jpeg")
         elif result == 1:
-            print(f"task 4 result: 仅jpeg")
+            # print(f"task 4 result: 仅jpeg")
+            self.send_message("仅jpeg")
         elif result == -1:
-            print(f"task 4 result: 点击取消")
+            # print(f"task 4 result: 点击取消")
+            self.send_message("取消")
         # self.lineEdit_emit.setText(result)
 
     def task5(self, result):
         if result == 0:
-            print(f"task 5 result: 是")
+            # print(f"task 5 result: 是")
+            self.send_message("是")
         elif result == 1:
-            print(f"task 5 result: 否")
+            # print(f"task 5 result: 否")
+            self.send_message("否")
         
     def task8(self, result1, result2, result3):
         list1 = {0 : "宋体", 1 : "黑体", 2 : "其它"}
         list2 = {0 : "三号", 1 : "小三", 2 : "四号", 3 : "小四", 4 : "五号", 5 : "小五"}
         list3 = {0 : "0.5", 1 : "0.75", 2 : "1.0", 3 : "1.5", 4 : "2.0", 5 : "3.0"}
 
-        print(f"task 8 result: {list1.get(result1,None)} {list2.get(result2,None)} {list3.get(result3,None)}")
+        # print(f"task 8 result: {list1.get(result1,None)} {list2.get(result2,None)} {list3.get(result3,None)}")
+        if list1.get(result1,None) != -1:
+            self.send_message(f"字体为{list1.get(result1,None)}，字号为{list2.get(result1,None)}，行距为{list3.get(result1,None)}")
+        else:
+            print("取消")
 
 
 
