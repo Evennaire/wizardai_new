@@ -12,6 +12,172 @@ from utils import VoiceRecorder, VoicePlayer
 
 
 
+class Dialog_1(QtWidgets.QDialog):
+    signal = QtCore.pyqtSignal(int)
+
+    def __init__(self,parent=None):
+        super(Dialog_1, self).__init__(parent)
+        self.build()
+    
+    def build(self):
+        self.setWindowTitle("Dialog_1")
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        self.resize(int(desktop_size.width()*0.3), int(desktop_size.height()*0.3))
+        layout = QtWidgets.QVBoxLayout()
+
+        question = QtWidgets.QHBoxLayout()
+        panel = QtWidgets.QLabel()
+        panel.setText("您是否需要在下述路径下进行以下操作？")
+        question.addWidget(panel)
+        layout.addLayout(question)
+
+        picture = QtWidgets.QVBoxLayout()
+        pic = QtWidgets.QLabel()
+        pic.setPixmap(QtGui.QPixmap("../image/1.png"))
+        pic.setScaledContents(True)
+        picture.addWidget(pic)
+        layout.addLayout(picture)
+
+        # 是否要增加是否选项？
+        layout_confirm = QtWidgets.QHBoxLayout()
+        self.okBtn=QtWidgets.QPushButton("是")
+        self.cancelBtn=QtWidgets.QPushButton("否")
+        #绑定事件
+        self.okBtn.clicked.connect(self.ok)
+        self.cancelBtn.clicked.connect(self.cancel)
+        layout_confirm.addWidget(self.okBtn)
+        layout_confirm.addWidget(self.cancelBtn)
+        layout.addLayout(layout_confirm)
+
+        self.setLayout(layout)
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        size = self.geometry()
+        self.move(int(desktop_size.width() - size.width()),0)
+
+    def ok(self):
+        result = 0
+        self.signal.emit(result)
+        self.close()
+        
+    def cancel(self):
+        result = 1
+        self.signal.emit(result)
+        self.close()
+
+        
+class Dialog_2(QtWidgets.QDialog):
+    signal = QtCore.pyqtSignal(int)
+
+    def __init__(self,parent=None):
+        super(Dialog_2, self).__init__(parent)
+        self.build()
+    
+    def build(self):
+        self.setWindowTitle("Dialog_2")
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        self.resize(int(desktop_size.width()*0.3), int(desktop_size.height()*0.3))
+        layout = QtWidgets.QVBoxLayout()
+
+        question = QtWidgets.QHBoxLayout()
+        panel = QtWidgets.QLabel()
+        panel.setText("您是否需要在下述路径下进行以下操作？")
+        question.addWidget(panel)
+        layout.addLayout(question)
+
+        picture = QtWidgets.QVBoxLayout()
+        pic1 = QtWidgets.QLabel()
+        pic1.setPixmap(QtGui.QPixmap("../image/2_1.png"))
+        pic1.setScaledContents(True)
+        picture.addWidget(pic1)
+        pic2 = QtWidgets.QLabel()
+        pic2.setPixmap(QtGui.QPixmap("../image/2_2.png"))
+        pic2.setScaledContents(True)
+        picture.addWidget(pic2)
+        layout.addLayout(picture)
+
+        # 是否要增加是否选项？
+        layout_confirm = QtWidgets.QHBoxLayout()
+        self.okBtn=QtWidgets.QPushButton("是")
+        self.cancelBtn=QtWidgets.QPushButton("否")
+        #绑定事件
+        self.okBtn.clicked.connect(self.ok)
+        self.cancelBtn.clicked.connect(self.cancel)
+        layout_confirm.addWidget(self.okBtn)
+        layout_confirm.addWidget(self.cancelBtn)
+        layout.addLayout(layout_confirm)
+
+        self.setLayout(layout)
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        size = self.geometry()
+        self.move(int(desktop_size.width() - size.width()),0)
+
+    def ok(self):
+        result = 0
+        self.signal.emit(result)
+        self.close()
+        
+    def cancel(self):
+        result = 1
+        self.signal.emit(result)
+        self.close()
+
+
+class Dialog_3(QtWidgets.QDialog):
+    signal = QtCore.pyqtSignal(int)
+
+    def __init__(self,parent=None):
+        super(Dialog_3, self).__init__(parent)
+        self.build()
+    
+    def build(self):
+        self.setWindowTitle("Dialog_3")
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        self.resize(int(desktop_size.width()*0.3), int(desktop_size.height()*0.3))
+        layout = QtWidgets.QVBoxLayout()
+
+        question = QtWidgets.QHBoxLayout()
+        panel = QtWidgets.QLabel()
+        panel.setText("您是否需要在下述路径下进行以下操作？")
+        question.addWidget(panel)
+        layout.addLayout(question)
+
+        picture = QtWidgets.QVBoxLayout()
+        pic1 = QtWidgets.QLabel()
+        pic1.setPixmap(QtGui.QPixmap("../image/3_1.png"))
+        pic1.setScaledContents(True)
+        picture.addWidget(pic1)
+        pic2 = QtWidgets.QLabel()
+        pic2.setPixmap(QtGui.QPixmap("../image/3_2.png"))
+        pic2.setScaledContents(True)
+        picture.addWidget(pic2)
+        layout.addLayout(picture)
+
+        # 是否要增加是否选项？
+        layout_confirm = QtWidgets.QHBoxLayout()
+        self.okBtn=QtWidgets.QPushButton("是")
+        self.cancelBtn=QtWidgets.QPushButton("否")
+        #绑定事件
+        self.okBtn.clicked.connect(self.ok)
+        self.cancelBtn.clicked.connect(self.cancel)
+        layout_confirm.addWidget(self.okBtn)
+        layout_confirm.addWidget(self.cancelBtn)
+        layout.addLayout(layout_confirm)
+
+        self.setLayout(layout)
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        size = self.geometry()
+        self.move(int(desktop_size.width() - size.width()),0)
+
+    def ok(self):
+        result = 0
+        self.signal.emit(result)
+        self.close()
+        
+    def cancel(self):
+        result = 1
+        self.signal.emit(result)
+        self.close()
+
 
 class Dialog_4(QtWidgets.QDialog):
     signal = QtCore.pyqtSignal(int)
@@ -28,21 +194,34 @@ class Dialog_4(QtWidgets.QDialog):
 
         question = QtWidgets.QHBoxLayout()
         panel = QtWidgets.QLabel()
-        panel.setText("您是否希望将“图片”文件夹中的以下格式的文件更改为png格式？")
+        panel.setText("您希望在下述路径下进行哪一种操作？")
         question.addWidget(panel)
         layout.addLayout(question)
 
-        #choice = QtWidgets.QHBoxLayout()
-        self.btn1 = QtWidgets.QRadioButton('jpg和jpeg')
-        #默认选中btn1
-        self.btn1.setChecked(True)
-        #toggled信号与槽函数绑定
-        self.btn1.toggled.connect(lambda :self.btnstate(self.btn1))
-        layout.addWidget(self.btn1)
+        picture = QtWidgets.QVBoxLayout()
+        pic = QtWidgets.QLabel()
+        pic.setPixmap(QtGui.QPixmap("../image/4.png"))
+        pic.setScaledContents(True)
+        picture.addWidget(pic)
+        layout.addLayout(picture)
 
-        self.btn2 = QtWidgets.QRadioButton('仅jpeg')
-        self.btn2.toggled.connect(lambda: self.btnstate(self.btn2))
-        layout.addWidget(self.btn2)
+        # question = QtWidgets.QHBoxLayout()
+        # panel = QtWidgets.QLabel()
+        # panel.setText("您是否希望将“图片”文件夹中的以下格式的文件更改为png格式？")
+        # question.addWidget(panel)
+        # layout.addLayout(question)
+
+        # #choice = QtWidgets.QHBoxLayout()
+        # self.btn1 = QtWidgets.QRadioButton('jpg和jpeg')
+        # #默认选中btn1
+        # self.btn1.setChecked(True)
+        # #toggled信号与槽函数绑定
+        # self.btn1.toggled.connect(lambda :self.btnstate(self.btn1))
+        # layout.addWidget(self.btn1)
+
+        # self.btn2 = QtWidgets.QRadioButton('仅jpeg')
+        # self.btn2.toggled.connect(lambda: self.btnstate(self.btn2))
+        # layout.addWidget(self.btn2)
 
         layout_confirm = QtWidgets.QHBoxLayout()
         self.okBtn=QtWidgets.QPushButton("确定")
@@ -59,17 +238,17 @@ class Dialog_4(QtWidgets.QDialog):
         size = self.geometry()
         self.move(int(desktop_size.width() - size.width()),0)
 
-    def btnstate(self,btn):
-        return 
+    # def btnstate(self,btn):
+    #     return 
                 
     def ok(self, result):
-        if self.btn1.isChecked() == True:
-            result = 0
-        elif self.btn2.isChecked() == True:
-            result = 1
-        else:
-            result = -1
-        self.signal.emit(result)
+        # if self.btn1.isChecked() == True:
+        #     result = 0
+        # elif self.btn2.isChecked() == True:
+        #     result = 1
+        # else:
+        #     result = -1
+        # self.signal.emit(result)
         self.close()
         
     def cancel(self):
@@ -94,7 +273,7 @@ class Dialog_5(QtWidgets.QDialog):
 
         question = QtWidgets.QHBoxLayout()
         panel = QtWidgets.QLabel()
-        panel.setText("您是否需要将左图所示的位置的数据汇总到右图所示的位置中？")
+        panel.setText("您是否需要在下述路径下进行以下操作？")
         question.addWidget(panel)
         layout.addLayout(question)
 
@@ -133,6 +312,58 @@ class Dialog_5(QtWidgets.QDialog):
         self.close()
 
 
+class Dialog_6(QtWidgets.QDialog):
+    signal = QtCore.pyqtSignal(int)
+
+    def __init__(self,parent=None):
+        super(Dialog_6, self).__init__(parent)
+        self.build()
+    
+    def build(self):
+        self.setWindowTitle("Dialog_6")
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        self.resize(int(desktop_size.width()*0.3), int(desktop_size.height()*0.3))
+        layout = QtWidgets.QVBoxLayout()
+
+        question = QtWidgets.QHBoxLayout()
+        panel = QtWidgets.QLabel()
+        panel.setText("您是否需要在下述文件中进行以下操作？")
+        question.addWidget(panel)
+        layout.addLayout(question)
+
+        picture = QtWidgets.QVBoxLayout()
+        pic = QtWidgets.QLabel()
+        pic.setPixmap(QtGui.QPixmap("../image/6.png"))
+        pic.setScaledContents(True)
+        picture.addWidget(pic)
+        layout.addLayout(picture)
+
+        # 是否要增加是否选项？
+        layout_confirm = QtWidgets.QHBoxLayout()
+        self.okBtn=QtWidgets.QPushButton("是")
+        self.cancelBtn=QtWidgets.QPushButton("否")
+        #绑定事件
+        self.okBtn.clicked.connect(self.ok)
+        self.cancelBtn.clicked.connect(self.cancel)
+        layout_confirm.addWidget(self.okBtn)
+        layout_confirm.addWidget(self.cancelBtn)
+        layout.addLayout(layout_confirm)
+
+        self.setLayout(layout)
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        size = self.geometry()
+        self.move(int(desktop_size.width() - size.width()),0)
+
+    def ok(self):
+        result = 0
+        self.signal.emit(result)
+        self.close()
+        
+    def cancel(self):
+        result = 1
+        self.signal.emit(result)
+        self.close()
+
 
 class Dialog_7(QtWidgets.QDialog):
     signal = QtCore.pyqtSignal(int,int,int)
@@ -149,44 +380,57 @@ class Dialog_7(QtWidgets.QDialog):
 
         question = QtWidgets.QHBoxLayout()
         panel = QtWidgets.QLabel()
-        panel.setText("您是否希望按照以下参数修改word文档中正文部分的格式？")
+        panel.setText("您是否需要在下述文件中进行以下修改？")
         question.addWidget(panel)
         layout.addLayout(question)
 
-        typeface = QtWidgets.QVBoxLayout()
-        e1 = QtWidgets.QLabel()
-        e1.setText("")
-        panel_tf = QtWidgets.QLabel()
-        panel_tf.setText("字体")
-        self.cb_tf = QtWidgets.QComboBox()
-        self.cb_tf.addItems(['宋体','黑体','其它'])
-        self.cb_tf.currentIndexChanged.connect(self.selectionchange_tf)
-        typeface.addWidget(e1)
-        typeface.addWidget(panel_tf)
-        typeface.addWidget(self.cb_tf)
-        layout.addLayout(typeface)
+        picture = QtWidgets.QVBoxLayout()
+        pic = QtWidgets.QLabel()
+        pic.setPixmap(QtGui.QPixmap("../image/7.png"))
+        pic.setScaledContents(True)
+        picture.addWidget(pic)
+        layout.addLayout(picture)
 
-        typesize = QtWidgets.QVBoxLayout()
-        panel_ts = QtWidgets.QLabel()
-        panel_ts.setText("字号")
-        self.cb_ts = QtWidgets.QComboBox()
-        self.cb_ts.addItems(['三号','小三','四号','小四', '五号','小五'])
-        self.cb_ts.setCurrentIndex(4)
-        self.cb_ts.currentIndexChanged.connect(self.selectionchange_ts)
-        typeface.addWidget(panel_ts)
-        typeface.addWidget(self.cb_ts)
-        layout.addLayout(typesize)
+        # question = QtWidgets.QHBoxLayout()
+        # panel = QtWidgets.QLabel()
+        # panel.setText("您是否希望按照以下参数修改word文档中正文部分的格式？")
+        # question.addWidget(panel)
+        # layout.addLayout(question)
 
-        linespacing = QtWidgets.QVBoxLayout()
-        panel_ls = QtWidgets.QLabel()
-        panel_ls.setText("行距")
-        self.cb_ls = QtWidgets.QComboBox()
-        self.cb_ls.addItems(['0.5','0.75','1.0','1.5', '2.0','3.0'])
-        self.cb_ls.setCurrentIndex(2)
-        self.cb_ls.currentIndexChanged.connect(self.selectionchange_ls)
-        typeface.addWidget(panel_ls)
-        typeface.addWidget(self.cb_ls)
-        layout.addLayout(linespacing)
+        # typeface = QtWidgets.QVBoxLayout()
+        # e1 = QtWidgets.QLabel()
+        # e1.setText("")
+        # panel_tf = QtWidgets.QLabel()
+        # panel_tf.setText("字体")
+        # self.cb_tf = QtWidgets.QComboBox()
+        # self.cb_tf.addItems(['宋体','黑体','其它'])
+        # self.cb_tf.currentIndexChanged.connect(self.selectionchange_tf)
+        # typeface.addWidget(e1)
+        # typeface.addWidget(panel_tf)
+        # typeface.addWidget(self.cb_tf)
+        # layout.addLayout(typeface)
+
+        # typesize = QtWidgets.QVBoxLayout()
+        # panel_ts = QtWidgets.QLabel()
+        # panel_ts.setText("字号")
+        # self.cb_ts = QtWidgets.QComboBox()
+        # self.cb_ts.addItems(['三号','小三','四号','小四', '五号','小五'])
+        # self.cb_ts.setCurrentIndex(4)
+        # self.cb_ts.currentIndexChanged.connect(self.selectionchange_ts)
+        # typeface.addWidget(panel_ts)
+        # typeface.addWidget(self.cb_ts)
+        # layout.addLayout(typesize)
+
+        # linespacing = QtWidgets.QVBoxLayout()
+        # panel_ls = QtWidgets.QLabel()
+        # panel_ls.setText("行距")
+        # self.cb_ls = QtWidgets.QComboBox()
+        # self.cb_ls.addItems(['0.5','0.75','1.0','1.5', '2.0','3.0'])
+        # self.cb_ls.setCurrentIndex(2)
+        # self.cb_ls.currentIndexChanged.connect(self.selectionchange_ls)
+        # typeface.addWidget(panel_ls)
+        # typeface.addWidget(self.cb_ls)
+        # layout.addLayout(linespacing)
 
         layout_confirm = QtWidgets.QHBoxLayout()
         self.okBtn=QtWidgets.QPushButton("确定")
@@ -205,25 +449,134 @@ class Dialog_7(QtWidgets.QDialog):
 
     
     def ok(self):
-        index_tf = self.cb_tf.currentIndex()
-        index_ts = self.cb_ts.currentIndex()
-        index_ls = self.cb_ls.currentIndex()
+        # index_tf = self.cb_tf.currentIndex()
+        # index_ts = self.cb_ts.currentIndex()
+        # index_ls = self.cb_ls.currentIndex()
         
-        self.signal.emit(index_tf,index_ts,index_ls)
+        # self.signal.emit(index_tf,index_ts,index_ls)
         self.close()
         
     def cancel(self):
         self.signal.emit(-1,-1,-1)
         self.close()
 
-    def selectionchange_tf(self,i):
-        return self.cb_tf.currentIndex()
+    # def selectionchange_tf(self,i):
+    #     return self.cb_tf.currentIndex()
     
-    def selectionchange_ts(self,i):
-        return self.cb_ts.currentIndex()
+    # def selectionchange_ts(self,i):
+    #     return self.cb_ts.currentIndex()
 
-    def selectionchange_ls(self,i):
-        return self.cb_ls.currentIndex()
+    # def selectionchange_ls(self,i):
+    #     return self.cb_ls.currentIndex()
+
+
+
+class Dialog_8(QtWidgets.QDialog):
+    signal = QtCore.pyqtSignal(int)
+
+    def __init__(self,parent=None):
+        super(Dialog_8, self).__init__(parent)
+        self.build()
+    
+    def build(self):
+        self.setWindowTitle("Dialog_8")
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        self.resize(int(desktop_size.width()*0.3), int(desktop_size.height()*0.3))
+        layout = QtWidgets.QVBoxLayout()
+
+        question = QtWidgets.QHBoxLayout()
+        panel = QtWidgets.QLabel()
+        panel.setText("您是否需要在下述文件中进行以下操作？")
+        question.addWidget(panel)
+        layout.addLayout(question)
+
+        picture = QtWidgets.QVBoxLayout()
+        pic = QtWidgets.QLabel()
+        pic.setPixmap(QtGui.QPixmap("../image/8.png"))
+        pic.setScaledContents(True)
+        picture.addWidget(pic)
+        layout.addLayout(picture)
+
+        # 是否要增加是否选项？
+        layout_confirm = QtWidgets.QHBoxLayout()
+        self.okBtn=QtWidgets.QPushButton("是")
+        self.cancelBtn=QtWidgets.QPushButton("否")
+        #绑定事件
+        self.okBtn.clicked.connect(self.ok)
+        self.cancelBtn.clicked.connect(self.cancel)
+        layout_confirm.addWidget(self.okBtn)
+        layout_confirm.addWidget(self.cancelBtn)
+        layout.addLayout(layout_confirm)
+
+        self.setLayout(layout)
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        size = self.geometry()
+        self.move(int(desktop_size.width() - size.width()),0)
+
+    def ok(self):
+        result = 0
+        self.signal.emit(result)
+        self.close()
+        
+    def cancel(self):
+        result = 1
+        self.signal.emit(result)
+        self.close()
+
+
+
+class Dialog_9(QtWidgets.QDialog):
+    signal = QtCore.pyqtSignal(int)
+
+    def __init__(self,parent=None):
+        super(Dialog_9, self).__init__(parent)
+        self.build()
+    
+    def build(self):
+        self.setWindowTitle("Dialog_9")
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        self.resize(int(desktop_size.width()*0.3), int(desktop_size.height()*0.3))
+        layout = QtWidgets.QVBoxLayout()
+
+        question = QtWidgets.QHBoxLayout()
+        panel = QtWidgets.QLabel()
+        panel.setText("您是否需要在当前页面进行以下操作？")
+        question.addWidget(panel)
+        layout.addLayout(question)
+
+        picture = QtWidgets.QVBoxLayout()
+        pic = QtWidgets.QLabel()
+        pic.setPixmap(QtGui.QPixmap("../image/9.png"))
+        pic.setScaledContents(True)
+        picture.addWidget(pic)
+        layout.addLayout(picture)
+
+        # 是否要增加是否选项？
+        layout_confirm = QtWidgets.QHBoxLayout()
+        self.okBtn=QtWidgets.QPushButton("是")
+        self.cancelBtn=QtWidgets.QPushButton("否")
+        #绑定事件
+        self.okBtn.clicked.connect(self.ok)
+        self.cancelBtn.clicked.connect(self.cancel)
+        layout_confirm.addWidget(self.okBtn)
+        layout_confirm.addWidget(self.cancelBtn)
+        layout.addLayout(layout_confirm)
+
+        self.setLayout(layout)
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
+        size = self.geometry()
+        self.move(int(desktop_size.width() - size.width()),0)
+
+    def ok(self):
+        result = 0
+        self.signal.emit(result)
+        self.close()
+        
+    def cancel(self):
+        result = 1
+        self.signal.emit(result)
+        self.close()
+
 
 
 
@@ -405,6 +758,21 @@ class MainWindow_Client(QtWidgets.QMainWindow):
 
 
     def receive_message(self, message):
+        if message == "task1":
+            dialog = Dialog_1()
+            dialog.signal.connect(self.task1)
+            dialog.exec_()
+            return None
+        if message == "task2":
+            dialog = Dialog_2()
+            dialog.signal.connect(self.task2)
+            dialog.exec_()
+            return None
+        if message == "task3":
+            dialog = Dialog_3()
+            dialog.signal.connect(self.task3)
+            dialog.exec_()
+            return None
         if message == "task4":
             dialog = Dialog_4()
             dialog.signal.connect(self.task4)
@@ -415,9 +783,24 @@ class MainWindow_Client(QtWidgets.QMainWindow):
             dialog.signal.connect(self.task5)
             dialog.exec_()
             return None
+        if message == "task6":
+            dialog = Dialog_6()
+            dialog.signal.connect(self.task6)
+            dialog.exec_()
+            return None
         if message == "task7":
             dialog = Dialog_7()
             dialog.signal.connect(self.task7)
+            dialog.exec_()
+            return None
+        if message == "task8":
+            dialog = Dialog_8()
+            dialog.signal.connect(self.task8)
+            dialog.exec_()
+            return None
+        if message == "task9":
+            dialog = Dialog_9()
+            dialog.signal.connect(self.task9)
             dialog.exec_()
             return None
         elif message == "task4_run":
@@ -482,17 +865,32 @@ class MainWindow_Client(QtWidgets.QMainWindow):
     def closeEvent(self, event):
         self.client.disconnect()
 
-    def task4(self, result):
+    def task1(self, result):
         if result == 0:
-            # print(f"task 4 result: jpg和jpeg")
-            self.send_message("jpg和jpeg")
+            self.send_message("是")
         elif result == 1:
-            # print(f"task 4 result: 仅jpeg")
-            self.send_message("仅jpeg")
-        elif result == -1:
-            # print(f"task 4 result: 点击取消")
-            self.send_message("取消")
-        # self.lineEdit_emit.setText(result)
+            self.send_message("否")
+
+    def task2(self, result):
+        if result == 0:
+            self.send_message("是")
+        elif result == 1:
+            self.send_message("否")
+
+    def task3(self, result):
+        if result == 0:
+            self.send_message("是")
+        elif result == 1:
+            self.send_message("否")
+
+    def task4(self, result):
+    #     if result == 0:
+    #         self.send_message("jpg和jpeg")
+    #     elif result == 1:
+    #         self.send_message("仅jpeg")
+    #     elif result == -1:
+    #         self.send_message("取消")
+        print("确定")
 
     def task5(self, result):
         if result == 0:
@@ -501,17 +899,35 @@ class MainWindow_Client(QtWidgets.QMainWindow):
         elif result == 1:
             # print(f"task 5 result: 否")
             self.send_message("否")
+
+    def task6(self, result):
+        if result == 0:
+            self.send_message("是")
+        elif result == 1:
+            self.send_message("否")
         
     def task7(self, result1, result2, result3):
-        list1 = {0 : "宋体", 1 : "黑体", 2 : "其它"}
-        list2 = {0 : "三号", 1 : "小三", 2 : "四号", 3 : "小四", 4 : "五号", 5 : "小五"}
-        list3 = {0 : "0.5", 1 : "0.75", 2 : "1.0", 3 : "1.5", 4 : "2.0", 5 : "3.0"}
+        # list1 = {0 : "宋体", 1 : "黑体", 2 : "其它"}
+        # list2 = {0 : "三号", 1 : "小三", 2 : "四号", 3 : "小四", 4 : "五号", 5 : "小五"}
+        # list3 = {0 : "0.5", 1 : "0.75", 2 : "1.0", 3 : "1.5", 4 : "2.0", 5 : "3.0"}
 
-        # print(f"task 8 result: {list1.get(result1,None)} {list2.get(result2,None)} {list3.get(result3,None)}")
-        if list1.get(result1,None) != -1:
-            self.send_message(f"字体为{list1.get(result1,None)}，字号为{list2.get(result1,None)}，行距为{list3.get(result1,None)}")
-        else:
-            print("取消")
+        # if list1.get(result1,None) != -1:
+        #     self.send_message(f"字体为{list1.get(result1,None)}，字号为{list2.get(result1,None)}，行距为{list3.get(result1,None)}")
+        # else:
+        #     print("取消")
+        print("确定")
+
+    def task8(self, result):
+        if result == 0:
+            self.send_message("是")
+        elif result == 1:
+            self.send_message("否")
+
+    def task9(self, result):
+        if result == 0:
+            self.send_message("是")
+        elif result == 1:
+            self.send_message("否")
 
 
 

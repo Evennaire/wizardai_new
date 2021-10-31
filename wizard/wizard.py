@@ -110,8 +110,8 @@ class MainWindow(QtWidgets.QMainWindow):
         self.show()
         self.build()
         self.server.setup()
-        self.recorder = None
-        self.log_file = None           
+        self.recorder = None       
+        self.log_file = None          
 
     def build(self):
         # central widget: widget
@@ -163,20 +163,28 @@ class MainWindow(QtWidgets.QMainWindow):
         label_console = QtWidgets.QLabel("Console")
 
         layout_task1 = QtWidgets.QHBoxLayout()
-        # button_task1 = QtWidgets.QPushButton("任务1")
-        # button_task1.clicked.connect(lambda: self.send_message("task1"))
+        button_task1 = QtWidgets.QPushButton("任务1")
+        button_task1.clicked.connect(lambda: self.send_message("task1"))
         button_task1_run = QtWidgets.QPushButton("任务1_run")
         button_task1_run.clicked.connect(lambda: task1_run(self.server))
-        # layout_task1.addWidget(button_task1)
+        layout_task1.addWidget(button_task1)
         layout_task1.addWidget(button_task1_run)
 
         layout_task2 = QtWidgets.QHBoxLayout()
-        # button_task2 = QtWidgets.QPushButton("任务2")
-        # button_task2.clicked.connect(lambda: self.send_message("task2"))
+        button_task2 = QtWidgets.QPushButton("任务2")
+        button_task2.clicked.connect(lambda: self.send_message("task2"))
         button_task2_run = QtWidgets.QPushButton("任务2_run")
         button_task2_run.clicked.connect(lambda: task2_run(self.server))
-        # layout_task2.addWidget(button_task2)
+        layout_task2.addWidget(button_task2)
         layout_task2.addWidget(button_task2_run)
+
+        layout_task3 = QtWidgets.QHBoxLayout()
+        button_task3 = QtWidgets.QPushButton("任务3")
+        button_task3.clicked.connect(lambda: self.send_message("task3"))
+        # button_task3_run = QtWidgets.QPushButton("任务3_run")
+        # button_task3_run.clicked.connect(lambda: task3_run(self.server))
+        layout_task3.addWidget(button_task3)
+        # layout_task3.addWidget(button_task3_run)
 
         layout_task4 = QtWidgets.QHBoxLayout()
         button_task4 = QtWidgets.QPushButton("任务4")
@@ -194,6 +202,14 @@ class MainWindow(QtWidgets.QMainWindow):
         layout_task5.addWidget(button_task5)
         # layout_task5.addWidget(button_task5_run)
 
+        layout_task6 = QtWidgets.QHBoxLayout()
+        button_task6 = QtWidgets.QPushButton("任务6")
+        button_task6.clicked.connect(lambda: self.send_message("task6"))
+        # button_task5_run = QtWidgets.QPushButton("任务4_run")
+        # button_task5_run.clicked.connect(lambda: self.send_message("task4_run"))
+        layout_task6.addWidget(button_task6)
+        # layout_task5.addWidget(button_task5_run)
+
         layout_task7 = QtWidgets.QHBoxLayout()
         button_task7 = QtWidgets.QPushButton("任务7")
         button_task7.clicked.connect(lambda: self.send_message("task7"))
@@ -203,29 +219,62 @@ class MainWindow(QtWidgets.QMainWindow):
         # layout_task5.addWidget(button_task5_run)
 
         layout_task8 = QtWidgets.QHBoxLayout()
-        # button_task8 = QtWidgets.QPushButton("任务8")
-        # button_task8.clicked.connect(lambda: self.send_message("task8"))
+        button_task8 = QtWidgets.QPushButton("任务8")
+        button_task8.clicked.connect(lambda: self.send_message("task8"))
         button_task8_run = QtWidgets.QPushButton("任务8_run")
         button_task8_run.clicked.connect(lambda: task8_run(self.server))
-        # layout_task8.addWidget(button_task8)
+        layout_task8.addWidget(button_task8)
         layout_task8.addWidget(button_task8_run)
 
         layout_task9 = QtWidgets.QHBoxLayout()
-        # button_task9 = QtWidgets.QPushButton("任务9")
-        # button_task9.clicked.connect(lambda: self.send_message("task9"))
-        button_task9_run = QtWidgets.QPushButton("任务9_run")
-        button_task9_run.clicked.connect(lambda: task9_run(self.server))
-        # layout_task9.addWidget(button_task8)
-        layout_task9.addWidget(button_task9_run)
+        button_task9 = QtWidgets.QPushButton("任务9")
+        button_task9.clicked.connect(lambda: self.send_message("task9"))
+        # button_task9_run = QtWidgets.QPushButton("任务9_run")
+        # button_task9_run.clicked.connect(lambda: task9_run(self.server))
+        layout_task9.addWidget(button_task9)
+        # layout_task9.addWidget(button_task9_run)
+        
+        # layout_tasks = QtWidgets.QHBoxLayout()
+        # button_1 = QtWidgets.QPushButton("1")
+        # button_1.clicked.connect(lambda: self.send_message("1"))
+        # layout_tasks.addWidget(button_1)
+        # button_2 = QtWidgets.QPushButton("2")
+        # button_2.clicked.connect(lambda: self.send_message("2"))
+        # layout_tasks.addWidget(button_2)
+        # button_3 = QtWidgets.QPushButton("3")
+        # button_3.clicked.connect(lambda: self.send_message("3"))
+        # layout_tasks.addWidget(button_3)
+        # button_4 = QtWidgets.QPushButton("4")
+        # button_4.clicked.connect(lambda: self.send_message("4"))
+        # layout_tasks.addWidget(button_4)
+        # button_5 = QtWidgets.QPushButton("5")
+        # button_5.clicked.connect(lambda: self.send_message("5"))
+        # layout_tasks.addWidget(button_5)
+        # button_6 = QtWidgets.QPushButton("6")
+        # button_6.clicked.connect(lambda: self.send_message("6"))
+        # layout_tasks.addWidget(button_6)
+        # button_7 = QtWidgets.QPushButton("7")
+        # button_7.clicked.connect(lambda: self.send_message("7"))
+        # layout_tasks.addWidget(button_7)
+        # button_8 = QtWidgets.QPushButton("8")
+        # button_8.clicked.connect(lambda: self.send_message("8"))
+        # layout_tasks.addWidget(button_8)
+        # button_9 = QtWidgets.QPushButton("9")
+        # button_9.clicked.connect(lambda: self.send_message("9"))
+        # layout_tasks.addWidget(button_9)
 
         layout_console.addWidget(label_console)
         layout_console.addLayout(layout_task1)
         layout_console.addLayout(layout_task2)
+        layout_console.addLayout(layout_task3)
         layout_console.addLayout(layout_task4)
         layout_console.addLayout(layout_task5)
+        layout_console.addLayout(layout_task6)
         layout_console.addLayout(layout_task7)
         layout_console.addLayout(layout_task8)
         layout_console.addLayout(layout_task9)
+
+        # layout_console.addLayout(layout_tasks)
 
         layout.addLayout(layout_console)
 
@@ -351,8 +400,7 @@ class MainWindow(QtWidgets.QMainWindow):
             
 
     def closeEvent(self, event):
-        if self.log_file != None:
-            self.log_file.close()
+        self.log_file.close()
         self.server.close()
 
 
