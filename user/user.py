@@ -11,12 +11,12 @@ sys.path.append("..")
 from utils import VoiceRecorder, VoicePlayer
 
 
-
 class Dialog_1(QtWidgets.QDialog):
     signal = QtCore.pyqtSignal(int)
 
     def __init__(self,parent=None):
         super(Dialog_1, self).__init__(parent)
+        self.parent = parent
         self.build()
     
     def build(self):
@@ -63,6 +63,10 @@ class Dialog_1(QtWidgets.QDialog):
         result = 1
         self.signal.emit(result)
         self.close()
+    
+    def closeEvent(self, event):
+        self.parent.dialog_flag = 0
+
 
         
 class Dialog_2(QtWidgets.QDialog):
@@ -70,6 +74,7 @@ class Dialog_2(QtWidgets.QDialog):
 
     def __init__(self,parent=None):
         super(Dialog_2, self).__init__(parent)
+        self.parent = parent
         self.build()
     
     def build(self):
@@ -120,6 +125,9 @@ class Dialog_2(QtWidgets.QDialog):
         result = 1
         self.signal.emit(result)
         self.close()
+    
+    def closeEvent(self, event):
+        self.parent.dialog_flag = 0
 
 
 class Dialog_3(QtWidgets.QDialog):
@@ -127,6 +135,7 @@ class Dialog_3(QtWidgets.QDialog):
 
     def __init__(self,parent=None):
         super(Dialog_3, self).__init__(parent)
+        self.parent = parent
         self.build()
     
     def build(self):
@@ -178,12 +187,16 @@ class Dialog_3(QtWidgets.QDialog):
         self.signal.emit(result)
         self.close()
 
+    def closeEvent(self, event):
+        self.parent.dialog_flag = 0
+
 
 class Dialog_4(QtWidgets.QDialog):
     signal = QtCore.pyqtSignal(int)
 
     def __init__(self,parent=None):
         super(Dialog_4, self).__init__(parent)
+        self.parent = parent
         self.build()
 
     def build(self):
@@ -256,6 +269,8 @@ class Dialog_4(QtWidgets.QDialog):
         self.signal.emit(result)
         self.close()
     
+    def closeEvent(self, event):
+        self.parent.dialog_flag = 0
 
 
 class Dialog_5(QtWidgets.QDialog):
@@ -263,6 +278,7 @@ class Dialog_5(QtWidgets.QDialog):
 
     def __init__(self,parent=None):
         super(Dialog_5, self).__init__(parent)
+        self.parent = parent
         self.build()
     
     def build(self):
@@ -310,6 +326,9 @@ class Dialog_5(QtWidgets.QDialog):
         result = 1
         self.signal.emit(result)
         self.close()
+    
+    def closeEvent(self, event):
+        self.parent.dialog_flag = 0
 
 
 class Dialog_6(QtWidgets.QDialog):
@@ -317,6 +336,7 @@ class Dialog_6(QtWidgets.QDialog):
 
     def __init__(self,parent=None):
         super(Dialog_6, self).__init__(parent)
+        self.parent = parent
         self.build()
     
     def build(self):
@@ -364,12 +384,15 @@ class Dialog_6(QtWidgets.QDialog):
         self.signal.emit(result)
         self.close()
 
+    def closeEvent(self, event):
+        self.parent.dialog_flag = 0
 
 class Dialog_7(QtWidgets.QDialog):
     signal = QtCore.pyqtSignal(int,int,int)
 
     def __init__(self,parent=None):
         super(Dialog_7, self).__init__(parent)
+        self.parent = parent
         self.build()
     
     def build(self):
@@ -469,6 +492,8 @@ class Dialog_7(QtWidgets.QDialog):
     # def selectionchange_ls(self,i):
     #     return self.cb_ls.currentIndex()
 
+    def closeEvent(self, event):
+        self.parent.dialog_flag = 0
 
 
 class Dialog_8(QtWidgets.QDialog):
@@ -476,6 +501,7 @@ class Dialog_8(QtWidgets.QDialog):
 
     def __init__(self,parent=None):
         super(Dialog_8, self).__init__(parent)
+        self.parent = parent
         self.build()
     
     def build(self):
@@ -522,7 +548,9 @@ class Dialog_8(QtWidgets.QDialog):
         result = 1
         self.signal.emit(result)
         self.close()
-
+    
+    def closeEvent(self, event):
+        self.parent.dialog_flag = 0
 
 
 class Dialog_9(QtWidgets.QDialog):
@@ -530,6 +558,7 @@ class Dialog_9(QtWidgets.QDialog):
 
     def __init__(self,parent=None):
         super(Dialog_9, self).__init__(parent)
+        self.parent = parent
         self.build()
     
     def build(self):
@@ -576,6 +605,9 @@ class Dialog_9(QtWidgets.QDialog):
         result = 1
         self.signal.emit(result)
         self.close()
+    
+    def closeEvent(self, event):
+        self.parent.dialog_flag = 0
 
 
 
@@ -610,13 +642,16 @@ class MyClient():
         return False
 
     def receive_message(self, message):
-        width = self.ui.receive_message(message)
-        if width != None:
-            self.ui.showNormal()
-            self.ui.setFocus()
-            self.ui.activateWindow()
-            self.ui.raise_()
-            self.ui.move(width, 0)
+        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self.ui)
+        size = self.ui.geometry()
+        width = int(desktop_size.width() - size.width())
+        self.ui.showNormal()
+        self.ui.setFocus()
+        self.ui.activateWindow()
+        self.ui.raise_()
+        self.ui.move(width, 0)    
+        self.ui.receive_message(message)
+            
     
     def receive_binary(self, message):
         self.ui.showNormal()
@@ -643,7 +678,9 @@ class MainWindow_Client(QtWidgets.QMainWindow):
         self.client = MyClient("Client", self)
         self.show()
         self.build()
+        self.dialog = None
         self.recorder = None
+        self.dialog_flag = 0
         if server_addr:
             self.line_edit_ip.setText(server_addr)
             self.connect()
@@ -759,56 +796,81 @@ class MainWindow_Client(QtWidgets.QMainWindow):
 
     def receive_message(self, message):
         if message == "task1":
-            dialog = Dialog_1()
-            dialog.signal.connect(self.task1)
-            dialog.exec_()
-            return None
+            if self.dialog_flag == 0:
+                self.dialog_flag = 1
+                self.dialog = Dialog_1(self)
+                self.dialog.signal.connect(self.task1)
+                self.dialog.exec_()
+            else:
+                self.dialog.raise_()
         if message == "task2":
-            dialog = Dialog_2()
-            dialog.signal.connect(self.task2)
-            dialog.exec_()
-            return None
+            if self.dialog_flag == 0:
+                self.dialog_flag = 1
+                self.dialog = Dialog_2(self)
+                self.dialog.signal.connect(self.task2)
+                self.dialog.exec_()
+            else:
+                self.dialog.raise_()
         if message == "task3":
-            dialog = Dialog_3()
-            dialog.signal.connect(self.task3)
-            dialog.exec_()
-            return None
+            if self.dialog_flag == 0:
+                self.dialog_flag = 1
+                self.dialog = Dialog_3(self)
+                self.dialog.signal.connect(self.task3)
+                self.dialog.exec_()
+            else:
+                self.dialog.raise_()
         if message == "task4":
-            dialog = Dialog_4()
-            dialog.signal.connect(self.task4)
-            dialog.exec_()
-            return None
+            if self.dialog_flag == 0:
+                self.dialog_flag = 1
+                self.dialog = Dialog_4(self)
+                self.dialog.signal.connect(self.task4)
+                self.dialog.exec_()
+            else:
+                self.dialog.raise_()
         if message == "task5":
-            dialog = Dialog_5()
-            dialog.signal.connect(self.task5)
-            dialog.exec_()
-            return None
+            if self.dialog_flag == 0:
+                self.dialog_flag = 1
+                self.dialog = Dialog_5(self)
+                self.dialog.signal.connect(self.task5)
+                self.dialog.exec_()
+            else:
+                self.dialog.raise_()
         if message == "task6":
-            dialog = Dialog_6()
-            dialog.signal.connect(self.task6)
-            dialog.exec_()
-            return None
+            if self.dialog_flag == 0:
+                self.dialog_flag = 1
+                self.dialog = Dialog_6(self)
+                self.dialog.signal.connect(self.task6)
+                self.dialog.exec_()
+            else:
+                self.dialog.raise_()
         if message == "task7":
-            dialog = Dialog_7()
-            dialog.signal.connect(self.task7)
-            dialog.exec_()
-            return None
+            if self.dialog_flag == 0:
+                self.dialog_flag = 1
+                self.dialog = Dialog_7(self)
+                self.dialog.signal.connect(self.task7)
+                self.dialog.exec_()
+            else:
+                self.dialog.raise_()
         if message == "task8":
-            dialog = Dialog_8()
-            dialog.signal.connect(self.task8)
-            dialog.exec_()
-            return None
+            if self.dialog_flag == 0:
+                self.dialog_flag = 1
+                self.dialog = Dialog_8(self)
+                self.dialog.signal.connect(self.task8)
+                self.dialog.exec_()
+            else:
+                self.dialog.raise_()
         if message == "task9":
-            dialog = Dialog_9()
-            dialog.signal.connect(self.task9)
-            dialog.exec_()
-            return None
+            if self.dialog_flag == 0:
+                self.dialog_flag = 1
+                self.dialog = Dialog_9(self)
+                self.dialog.signal.connect(self.task9)
+                self.dialog.exec_()
+            else:
+                self.dialog.raise_()
         elif message == "task4_run":
             task4_run()
-            return None
         elif message == "task1_run":
             task1_run()
-            return None
         else:
             self.text_edit.append(f"{message}")
             cursor = self.text_edit.textCursor()
@@ -821,9 +883,6 @@ class MainWindow_Client(QtWidgets.QMainWindow):
             cursor.mergeBlockFormat(textBlockFormat)
             self.text_edit.setTextCursor(cursor)
 
-        desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
-        size = self.geometry()
-        return int(desktop_size.width() - size.width())
 
     def receive_binary(self, binary):
         if binary.startsWith(QtCore.QByteArray(1, 'v')):
