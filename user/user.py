@@ -52,7 +52,7 @@ class Dialog_1(QtWidgets.QDialog):
         self.setLayout(layout)
         desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
         size = self.geometry()
-        self.move(int(desktop_size.width() - size.width()),0)
+        #self.move(int(desktop_size.width() - size.width()),0)
 
     def ok(self):
         result = 0
@@ -91,7 +91,7 @@ class Dialog_2(QtWidgets.QDialog):
 
         picture = QtWidgets.QVBoxLayout()
         pic1 = QtWidgets.QLabel()
-        pic1.setPixmap(QtGui.QPixmap("../image/2_1.png"))
+        pic1.setPixmap(QtGui.QPixmap("../image/2.png"))
         pic1.setScaledContents(True)
         picture.addWidget(pic1)
         pic2 = QtWidgets.QLabel()
@@ -114,7 +114,7 @@ class Dialog_2(QtWidgets.QDialog):
         self.setLayout(layout)
         desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
         size = self.geometry()
-        self.move(int(desktop_size.width() - size.width()),0)
+        #self.move(int(desktop_size.width() - size.width()),0)
 
     def ok(self):
         result = 0
@@ -152,7 +152,7 @@ class Dialog_3(QtWidgets.QDialog):
 
         picture = QtWidgets.QVBoxLayout()
         pic1 = QtWidgets.QLabel()
-        pic1.setPixmap(QtGui.QPixmap("../image/3_1.png"))
+        pic1.setPixmap(QtGui.QPixmap("../image/3.png"))
         pic1.setScaledContents(True)
         picture.addWidget(pic1)
         pic2 = QtWidgets.QLabel()
@@ -175,7 +175,7 @@ class Dialog_3(QtWidgets.QDialog):
         self.setLayout(layout)
         desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
         size = self.geometry()
-        self.move(int(desktop_size.width() - size.width()),0)
+        #self.move(int(desktop_size.width() - size.width()),0)
 
     def ok(self):
         result = 0
@@ -249,7 +249,7 @@ class Dialog_4(QtWidgets.QDialog):
         self.setLayout(layout)
         desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
         size = self.geometry()
-        self.move(int(desktop_size.width() - size.width()),0)
+        #self.move(int(desktop_size.width() - size.width()),0)
 
     # def btnstate(self,btn):
     #     return 
@@ -314,7 +314,7 @@ class Dialog_5(QtWidgets.QDialog):
         self.setLayout(layout)
         desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
         size = self.geometry()
-        self.move(int(desktop_size.width() - size.width()),0)
+        #self.move(int(desktop_size.width() - size.width()),0)
         
 
     def ok(self):
@@ -372,7 +372,7 @@ class Dialog_6(QtWidgets.QDialog):
         self.setLayout(layout)
         desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
         size = self.geometry()
-        self.move(int(desktop_size.width() - size.width()),0)
+        #self.move(int(desktop_size.width() - size.width()),0)
 
     def ok(self):
         result = 0
@@ -468,7 +468,7 @@ class Dialog_7(QtWidgets.QDialog):
         self.setLayout(layout)
         desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
         size = self.geometry()
-        self.move(int(desktop_size.width() - size.width()),0)
+        #self.move(int(desktop_size.width() - size.width()),0)
 
     
     def ok(self):
@@ -537,7 +537,7 @@ class Dialog_8(QtWidgets.QDialog):
         self.setLayout(layout)
         desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
         size = self.geometry()
-        self.move(int(desktop_size.width() - size.width()),0)
+        #self.move(int(desktop_size.width() - size.width()),0)
 
     def ok(self):
         result = 0
@@ -594,7 +594,7 @@ class Dialog_9(QtWidgets.QDialog):
         self.setLayout(layout)
         desktop_size = QtWidgets.QDesktopWidget().availableGeometry(self)
         size = self.geometry()
-        self.move(int(desktop_size.width() - size.width()),0)
+        #self.move(int(desktop_size.width() - size.width()),0)
 
     def ok(self):
         result = 0
@@ -649,7 +649,7 @@ class MyClient():
         self.ui.setFocus()
         self.ui.activateWindow()
         self.ui.raise_()
-        self.ui.move(width, 0)    
+        #self.ui.move(width, 0)    
         self.ui.receive_message(message)
             
     
